@@ -230,7 +230,9 @@ feilong:
 feilong:
 > 这个要求不过分~,来来来,我们这么玩儿
 
-默认程序以 `propertyName` 的顺序排序,如果需要定制生成的csv的标题以及顺序,可以使用  `@CsvColumn`,PS:目前该注解只支持标注在 field上面
+默认程序以 `propertyName` 的顺序排序,如果需要定制生成的csv的标题以及顺序,可以使用  `@CsvColumn`,
+
+PS:目前该注解只支持标注在 field上面
 
 ```JAVA
 
