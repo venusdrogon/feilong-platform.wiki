@@ -211,6 +211,7 @@ feilong:
 
         BeanCsvConfig<User> beanCsvConfig = new BeanCsvConfig<>(User.class);
         beanCsvConfig.setEncode(CharsetType.GBK);
+        
         csvWrite.write(url, buildTestData(), beanCsvConfig);
         DesktopUtil.open(url);
     }
@@ -256,7 +257,7 @@ feilong:
 
 ```
 
-**示例代码:** 
+**示例代码(不变):** 
 
 ```XML
 
@@ -268,6 +269,7 @@ feilong:
 
         BeanCsvConfig<User> beanCsvConfig = new BeanCsvConfig<>(User.class);
         beanCsvConfig.setEncode(CharsetType.GBK);
+        
         csvWrite.write(url, buildTestData(), beanCsvConfig);
         DesktopUtil.open(url);
     }
@@ -288,6 +290,54 @@ feilong:
 **此时可以使用 excel 完美打开** 
 
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer-CsvColumn.png) 
+
+
+## 5.不输出header
+
+黄总:
+> 我有个需求,输出csv的时候,不需要 header,咋整?
+
+feilong:
+> 没毛病,小Case
+
+可以通过设置 beanCsvConfig isPrintHeaderLine 属性
+
+**示例代码:** 
+
+```XML
+
+	private final CsvWrite csvWrite = new DefaultCsvWrite();
+
+    @Test
+    public void testWrite4(){
+        String url = "d:/writeBean-encode-noheader.csv";
+
+        BeanCsvConfig<User> beanCsvConfig = new BeanCsvConfig<>(User.class);
+        beanCsvConfig.setEncode(CharsetType.GBK);
+        beanCsvConfig.setIsPrintHeaderLine(false);
+
+        csvWrite.write(url, buildTestData(), beanCsvConfig);
+        DesktopUtil.open(url);
+    }
+```
+
+**生成 csv 内容如下:** 
+
+
+```JAVA
+
+	"zhangsan1","18","张三1"
+	"zhangsan5","28","张三5"
+	"zhangsan4","38","张三4"
+	"zhangsan6","48","张三6"
+
+```
+
+**此时可以使用 excel 完美打开** 
+
+![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer-noheader) 
+
+
 
 #特别说明
 
