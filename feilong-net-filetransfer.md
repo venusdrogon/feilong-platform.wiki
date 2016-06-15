@@ -115,9 +115,9 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 # SFTP 篇 
 
-## 1.首先我们准备参数配置properties
+## 1.step1.首先我们准备参数配置文件
 			
-fileTransfer-sftp.properties   (用于sftp)
+`fileTransfer-sftp.properties`   (用于sftp)
 		
 ```JAVA	
 
@@ -132,7 +132,7 @@ fileTransfer-sftp.properties   (用于sftp)
 
 ```
 
-fileTransfer-sftp-sshConfig.properties  (sftp 可以配置session 参数信息)
+`fileTransfer-sftp-sshConfig.properties`  (sftp 可以配置session 参数信息)
 
 ```JAVA	
 
@@ -142,7 +142,7 @@ fileTransfer-sftp-sshConfig.properties  (sftp 可以配置session 参数信息)
 		
 ## 2.step2, 我们准备spring-fileTransfer.xml
 
-注意:需要自行处理文件分不同环境的问题
+注意:需要自行处理文件分`不同环境`的问题
 
 ```XML
 		
@@ -181,9 +181,9 @@ fileTransfer-sftp-sshConfig.properties  (sftp 可以配置session 参数信息)
 
 # FTP 篇 
 
-## 1.首先我们准备参数配置properties
+## 1.step1.首先我们准备参数配置文件
 			
-fileTransfer-ftp.properties (用于ftp)
+`fileTransfer-ftp.properties` (用于ftp)
 			
 ```JAVA		
 	
@@ -191,7 +191,7 @@ fileTransfer-ftp.properties (用于ftp)
 	fileTransfer.ftp.userName=********
 	fileTransfer.ftp.password=********
 	 
-	#可以解决 FTPClient的listNames方法得到当前目录下所有文件的列表.  中文文件名是乱码. 
+	#可以解决 FTPClient的listNames方法得到当前目录下所有文件的列表. 中文文件名是乱码. 
 	fileTransfer.ftp.FTPClient.controlEncoding=gbk
 	fileTransfer.ftp.FTPClient.defaultPort=21
 	fileTransfer.ftp.FTPClient.dataTimeout=120000
@@ -199,7 +199,7 @@ fileTransfer-ftp.properties (用于ftp)
 		
 ## 2.step2, 我们准备spring-fileTransfer.xml
 
-注意:需要自行处理文件分不同环境的问题
+注意:需要自行处理文件分`不同环境`的问题
 
 ```XML
 		
@@ -244,9 +244,7 @@ fileTransfer-ftp.properties (用于ftp)
 
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/FileTransfer.png) 
 
-
-
-
+具体可以参见 类的 javadoc
 
 #说明
 
