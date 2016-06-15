@@ -164,7 +164,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 		</bean>
 ```		  
 		
-## 3.step3.需要使用文件传输的manager类上引用spring bean
+## 3.step3.需要使用文件传输的manager类上注入bean
 		
 使用 `@Qualifier`来精确指定bean
 		
@@ -224,7 +224,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 		 
 ```		  
 		
-## 3.step3.需要使用文件传输的manager类上引用spring bean
+## 3.step3.需要使用文件传输的manager类上注入bean
 		
 使用 `@Qualifier`来精确指定bean
 		
