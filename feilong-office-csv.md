@@ -116,6 +116,8 @@ feilong:
 
 来来来,我们这么玩儿:
 
+**User** 
+
 ```JAVA
 
 	public class User{
@@ -139,7 +141,7 @@ feilong:
 
 ```
 
-示例代码:
+**示例代码:** 
 
 ```XML
 
@@ -159,7 +161,7 @@ feilong:
     }
 ```
 
-生成 csv 内容如下:
+**生成 csv 内容如下:** 
 
 
 ```JAVA
@@ -172,12 +174,11 @@ feilong:
 
 ```
 
-此时可以使用 excel 完美打开
+**此时可以使用 excel 完美打开** 
 
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer.png) 
 
 ## 3.使用 bean自动转换 生成CSV
-
 
 如果需要定制 生成的csv 的标题以及 顺序,可以使用  `@CsvColumn`
 
@@ -207,7 +208,7 @@ feilong:
 
 ```
 
-示例代码:
+**示例代码:** 
 
 ```XML
 
@@ -227,7 +228,7 @@ feilong:
     }
 ```
 
-生成 csv 内容如下:
+**生成 csv 内容如下:** 
 
 
 ```JAVA
@@ -240,7 +241,7 @@ feilong:
 
 ```
 
-此时可以使用 excel 完美打开
+**此时可以使用 excel 完美打开** 
 
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer.png) 
 
