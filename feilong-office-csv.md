@@ -230,7 +230,7 @@ feilong:
 feilong:
 > 这个要求不过分~,来来来,我们这么玩儿
 
-默认程序以 `propertyName` 的顺序排序,如果需要定制生成的csv的标题以及顺序,可以使用  `@CsvColumn`,
+默认程序以`propertyName`的顺序排序,如果需要定制生成的csv的标题以及顺序,可以使用  `@CsvColumn`,
 
 PS:目前该注解只支持标注在 field上面
 
@@ -302,7 +302,7 @@ PS:目前该注解只支持标注在 field上面
 feilong:
 > 没毛病,小Case
 
-可以通过设置 beanCsvConfig isPrintHeaderLine 属性
+可以通过设置 beanCsvConfig `isPrintHeaderLine` 属性
 
 **示例代码:** 
 
@@ -337,7 +337,7 @@ feilong:
 
 **此时可以使用 excel 完美打开** 
 
-![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer-noheader) 
+![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer-noheader.png) 
 
 
 
