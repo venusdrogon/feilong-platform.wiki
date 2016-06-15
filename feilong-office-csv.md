@@ -1,0 +1,185 @@
+Reduce development, Release ideas (减少开发,释放思想)
+
+[![License](http://img.shields.io/:license-apache-blue.svg)](http://www.apache.org/licenses/LICENSE-2.0.html)
+
+            .--.
+           /    \
+          ## a  a
+          (   '._)
+           |'-- |
+         _.\___/_    __feilong__
+       ."\> \Y/|<'.  '._.-'
+      /  \ \_\/ /  '-' /
+      | --'\_/|/ |   _/
+      |___.-' |  |`'`
+        |     |  |
+        |    / './
+       /__./` | |
+          \   | |
+           \  | |
+           ;  | |
+           /  | |
+          |___\_.\_
+          `-"--'---'
+
+#Welcome to feilong-office-csv
+
+`csv工具类`
+
+# 简介:
+
+1. csv是开发中常见的功能,使用 feilong-office-csv 可以大幅度减少开发工作量
+
+# Maven使用配置
+
+```XML
+
+	<project>
+	
+		....
+		<properties>
+			<version.feilong-platform>1.7.0</version.feilong-platform>
+			....
+		</properties>
+		
+		....
+		<repositories>
+			<repository>
+				<id>feilong-repository</id>
+				<url>https://raw.github.com/venusdrogon/feilong-platform/repository</url>
+			</repository>
+		</repositories>
+		
+		....
+		<dependencies>
+			....
+			<dependency>
+				<groupId>com.feilong.office</groupId>
+				<artifactId>feilong-office-csv</artifactId>
+				<version>${version.feilong-platform}</version>
+			</dependency>
+			....
+		</dependencies>
+		....
+	</project>
+```
+
+# 使用
+
+```XML
+
+	private final CsvWrite      csvWrite = new DefaultCsvWrite();
+
+    @Test
+    public void testWrite(){
+        String path = "/home/feilong/date/${date}/feilongid_pix_demand.csv";
+        path = path.replace("${date}", DateUtil.toString(DateUtil.addDay(new Date(), -1), DatePattern.COMMON_DATE));
+        LOGGER.info(path);
+
+        String[] columnTitles = { "a", "b" };
+        List<Object[]> list = new ArrayList<Object[]>();
+        for (int i = 0; i < 20; i++){
+            list.add(ConvertUtil.toArray(i + "金,鑫", i + "jin'\"xin"));
+        }
+
+        csvWrite.write(path, columnTitles, list, new CsvConfig(CharsetType.GBK));
+    }
+```
+
+生成 csv 内容如下:
+
+
+```JAVA
+
+	"a","b"
+	"0金,鑫","0jin'""xin"
+	"1金,鑫","1jin'""xin"
+	"2金,鑫","2jin'""xin"
+	"3金,鑫","3jin'""xin"
+	"4金,鑫","4jin'""xin"
+```
+
+此时可以使用 excel 完美打开
+
+![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/array.png) 
+
+# 使用 bean自动转换
+
+
+如果需要定制 生成的csv 的标题以及 顺序,可以使用  `@CsvColumn`
+
+```JAVA
+
+	public class User{
+	
+	    @CsvColumn(name = "usern ame ",order = 5)
+	    private String username;
+	
+	    @CsvColumn(name = "名字",order = 16)
+	    private String name;
+	
+	    @CsvColumn(name = "a ge",order = 10)
+	    private int    age;
+	
+	    public User(String username, String name, int age){
+	        this.username = username;
+	        this.name = name;
+	        this.age = age;
+	    }
+	    
+	    //setter 略
+	    //getter 略
+	}
+
+
+```
+
+示例代码:
+
+```XML
+
+	private final CsvWrite csvWrite = new DefaultCsvWrite();
+
+    @Test
+    public void testWrite1(){
+        String url = "d:/1.csv";
+        BeanCsvConfig beanCsvConfig = new BeanCsvConfig(CharsetType.GBK);
+        List<User> list = ConvertUtil.toList(
+                        new User("zhangsan1", "张三1", 18),
+                        new User("zhangsan5", "张三5", 28),
+                        new User("zhangsan4", "张三'4", 38),
+                        new User("zhangsan6", "张三\"6", 48));
+        csvWrite.write(url, list, beanCsvConfig);
+        DesktopUtil.open(url);
+    }
+```
+
+生成 csv 内容如下:
+
+
+```JAVA
+
+	"usern ame","a ge","名字"
+	"zhangsan1","18","张三1"
+	"zhangsan5","28","张三5"
+	"zhangsan4","38","张三'4"
+	"zhangsan6","48","张三""6"
+
+```
+
+此时可以使用 excel 完美打开
+
+![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer.png) 
+
+
+#说明
+
+1. 基于`Apache2` 协议,您可以下载代码用于闭源项目,但每个修改的过的文件必须放置版权说明;
+1. 基于`maven3.3`构建;
+
+
+# About
+
+如果您对feilong core 有任何建议和批评,可以使用下面的联系方式：
+
+* iteye博客:http://feitianbenyue.iteye.com/
