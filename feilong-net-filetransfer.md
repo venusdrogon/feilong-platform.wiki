@@ -74,8 +74,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 	
 	![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/delete.png) 
 	
- 
-4.	快速切换 
+4.	快速切换 ftp和sftp模式
 
 
 
