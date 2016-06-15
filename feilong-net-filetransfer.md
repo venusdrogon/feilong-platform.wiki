@@ -56,18 +56,24 @@ Reduce development, Release ideas (减少开发,释放思想)
 	*   整个文件夹上传 
 	*   多个不定路径文件上传 
 	*   多个不定路径文件夹上传 
+	![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/upload.png)
  
 	3.2	下载 功能 
 	*   单个文件下载 
 	*   整个文件夹下载 
 	*   多个不定路径文件下载 
 	*   多个不定路径文件夹下载 
+	
+	![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/download.png)
  
 	3.3	删除功能 (注:不支持删除  / 根路径)
 	*   单个文件删除 
 	*   整个文件夹删除 
 	*   多个不定路径文件删除 
 	*   多个不定路径文件夹删除 
+	
+	![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/delete.png) 
+	
  
 4.	快速切换 
 
