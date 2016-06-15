@@ -28,7 +28,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 # 简介:
 
-文件传输 是开发中常见的功能,使用 feilong-net-filetransfer 可以大幅度减少开发工作量
+文件传输 是开发中常见的功能,使用 `feilong-net-filetransfer` 可以大幅度减少开发工作量
 
 市面上流传的工具类,有以下缺点:
 
@@ -42,11 +42,11 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 # 飞龙文件传输特点:
  
-1.	支持spring DI 配置参数
+1.	支持`spring DI` 配置参数
  
 2.	完备详细的log输出
 
-![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/log.png) 
+	![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/log.png) 
 
  
 3.	支持常用功能,API简单易懂
