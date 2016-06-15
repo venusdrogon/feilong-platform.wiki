@@ -129,11 +129,16 @@ fileTransfer-sftp.properties   (用于sftp)
 	 
 	#默认0 
 	fileTransfer.sftp.connectTimeout=0
-	
-	fileTransfer-sftp-sshConfig.properties  (sftp 可以配置session 参数信息)
-	
+
+```
+
+fileTransfer-sftp-sshConfig.properties  (sftp 可以配置session 参数信息)
+
+```JAVA	
+
 	StrictHostKeyChecking=no
 ```
+
 		
 ## 2.step2, 我们准备spring-fileTransfer.xml
 
