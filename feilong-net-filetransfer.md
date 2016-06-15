@@ -51,14 +51,14 @@ Reduce development, Release ideas (减少开发,释放思想)
  
 3.	支持常用功能,API简单易懂
  
-	**3.1 	上传功能** 
+	**3.1 	上传** 
 	*   单个文件上传 
 	*   整个文件夹上传 
 	*   多个不定路径文件上传 
 	*   多个不定路径文件夹上传 
 	![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/upload.png)
  
-	**3.2	下载 功能**  
+	**3.2	下载**  
 	*   单个文件下载 
 	*   整个文件夹下载 
 	*   多个不定路径文件下载 
@@ -66,7 +66,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 	
 	![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/download.png)
  
-	**3.3	删除功能 (注:不支持删除  / 根路径)** 
+	**3.3	删除(注:不支持删除  / 根路径)** 
 	*   单个文件删除 
 	*   整个文件夹删除 
 	*   多个不定路径文件删除 
