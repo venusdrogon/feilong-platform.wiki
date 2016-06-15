@@ -88,6 +88,8 @@ fileTransfer-sftp.properties   (用于sftp)
 		
 ## 2.step2, 我们准备spring-fileTransfer.xml
 
+注意:需要自行处理文件分不同环境的问题
+
 ```XML
 		
 		<util:properties id="p_sftp" location="classpath:config/fileTransfer-sftp.properties"></util:properties>
@@ -142,6 +144,8 @@ fileTransfer-ftp.properties (用于ftp)
 ```
 		
 ## 2.step2, 我们准备spring-fileTransfer.xml
+
+注意:需要自行处理文件分不同环境的问题
 
 ```XML
 		
