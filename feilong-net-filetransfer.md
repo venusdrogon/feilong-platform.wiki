@@ -176,7 +176,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 ```
 		
 ## 4.step4 这样,就可以调用方法了
-以后如果需要 ftp 切换到 sftp,仅需要更换 @Qualifier 值以及目录参数 就可以了 
+以后如果需要 ftp 切换到 sftp,仅需要更换 `@Qualifier` 值以及`目录参数` 就可以了 
 
 
 # FTP 篇 
@@ -236,7 +236,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 ```
 		
 ## 4.step4 这样,就可以调用方法了
-以后如果需要 ftp 切换到 sftp,仅需要更换 @Qualifier 值以及目录参数 就可以了 
+以后如果需要 ftp 切换到 sftp,仅需要更换 `@Qualifier` 值以及`目录参数` 就可以了 
 
 # about FileTransfer
 
