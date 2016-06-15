@@ -181,6 +181,8 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 # FTP 篇 
 
+FTP(File Transfer Protocol, FTP)是TCP/IP网络上两台计算机传送文件的协议,FTP是在TCP/IP网络和INTERNET上最早使用的协议之一,它属于网络协议组的应用层.
+
 ## 1.step1.首先我们准备参数配置文件
 			
 **fileTransfer-ftp.properties**  (用于ftp)
