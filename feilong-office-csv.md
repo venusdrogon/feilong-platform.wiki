@@ -66,7 +66,9 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 # 使用
 
-## 1. 数组 生成CSV
+## 1. 数组生成CSV
+
+**示例代码:** 
 
 ```XML
 
@@ -88,7 +90,7 @@ Reduce development, Release ideas (减少开发,释放思想)
     }
 ```
 
-生成 csv 内容如下:
+**生成 csv 内容如下:** 
 
 
 ```JAVA
@@ -101,7 +103,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 	"4金,鑫","4jin'""xin"
 ```
 
-此时可以使用 excel 完美打开
+**此时可以使用 excel 完美打开** 
 
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/array.png) 
 
@@ -180,7 +182,15 @@ feilong:
 
 ## 3.使用 bean自动转换 生成CSV
 
-如果需要定制 生成的csv 的标题以及 顺序,可以使用  `@CsvColumn`
+黄总:
+> 我想要对 生成的header 重命名以及排序呢?
+
+feilong:
+> 这个要求不过分~
+
+来来来,我们这么玩儿:
+
+如果需要定制生成的csv的标题以及顺序,可以使用  `@CsvColumn`
 
 ```JAVA
 
