@@ -54,7 +54,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 		<dependencies>
 			....
 			<dependency>
-				<groupId>com.feilong.office</groupId>
+				<groupId>com.feilong.platform.office</groupId>
 				<artifactId>feilong-office-csv</artifactId>
 				<version>${version.feilong-platform}</version>
 			</dependency>
@@ -106,6 +106,77 @@ Reduce development, Release ideas (减少开发,释放思想)
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/array.png) 
 
 ## 2.使用 bean自动转换 生成CSV
+
+黄总:
+> 我有一个 List<User>, User对象里面有  username ,name ,age 三个属性字段,你能 把我自动转成CSV格式吗? 以属性做header,以值做记录行
+
+feilong:
+> 嗯, 小伙子有追求,棒棒哒
+
+
+来来来,我们这么玩儿:
+
+```JAVA
+
+	public class User{
+	
+	    private String username;
+	
+	    private String name;
+	
+	    private int    age;
+	
+	    public User(String username, String name, int age){
+	        this.username = username;
+	        this.name = name;
+	        this.age = age;
+	    }
+	    
+	    //setter 略
+	    //getter 略
+	}
+
+
+```
+
+示例代码:
+
+```XML
+
+	private final CsvWrite csvWrite = new DefaultCsvWrite();
+
+    @Test
+    public void testWrite1(){
+        String url = "d:/1.csv";
+        BeanCsvConfig beanCsvConfig = new BeanCsvConfig(CharsetType.GBK);
+        List<User> list = ConvertUtil.toList(
+                        new User("zhangsan1", "张三1", 18),
+                        new User("zhangsan5", "张三5", 28),
+                        new User("zhangsan4", "张三'4", 38),
+                        new User("zhangsan6", "张三\"6", 48));
+        csvWrite.write(url, list, beanCsvConfig);
+        DesktopUtil.open(url);
+    }
+```
+
+生成 csv 内容如下:
+
+
+```JAVA
+
+	"usern ame","a ge","名字"
+	"zhangsan1","18","张三1"
+	"zhangsan5","28","张三5"
+	"zhangsan4","38","张三'4"
+	"zhangsan6","48","张三""6"
+
+```
+
+此时可以使用 excel 完美打开
+
+![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer.png) 
+
+## 3.使用 bean自动转换 生成CSV
 
 
 如果需要定制 生成的csv 的标题以及 顺序,可以使用  `@CsvColumn`
