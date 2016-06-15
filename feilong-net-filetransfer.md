@@ -117,7 +117,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 ## 1.step1.首先我们准备参数配置文件
 			
-`fileTransfer-sftp.properties`   (用于sftp)
+**fileTransfer-sftp.properties**    (用于sftp)
 		
 ```JAVA	
 
@@ -132,7 +132,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 ```
 
-`fileTransfer-sftp-sshConfig.properties`  (sftp 可以配置session 参数信息)
+**fileTransfer-sftp-sshConfig.properties**   (sftp 可以配置session 参数信息)
 
 ```JAVA	
 
@@ -183,7 +183,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 ## 1.step1.首先我们准备参数配置文件
 			
-`fileTransfer-ftp.properties` (用于ftp)
+**fileTransfer-ftp.properties**  (用于ftp)
 			
 ```JAVA		
 	
