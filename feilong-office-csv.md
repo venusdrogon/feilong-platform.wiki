@@ -90,8 +90,9 @@ Reduce development, Release ideas (减少开发,释放思想)
     }
 ```
 
-**生成 csv 内容如下:** 
+核心思想,在于 构造  `String[] columnTitles` 和  `List<Object[]> list`
 
+**生成 csv 内容如下:** 
 
 ```JAVA
 
@@ -110,13 +111,11 @@ Reduce development, Release ideas (减少开发,释放思想)
 ## 2.使用 bean自动转换 生成CSV
 
 黄总:
-> 我有一个 List<User>, User对象里面有  username ,name ,age 三个属性字段,你能 把我自动转成CSV格式吗? 以属性做header,以值做记录行
+> 我有一个 List<User>, User对象里面有  username ,name ,age 三个属性字段,能自动转成CSV格式吗?以属性做header,以值做记录行
 
 feilong:
-> 嗯, 小伙子有追求,棒棒哒
+> 嗯, 小伙子有追求,棒棒哒,来来来,我们这么玩儿
 
-
-来来来,我们这么玩儿:
 
 **User** 
 
@@ -176,12 +175,11 @@ feilong:
 
 ```JAVA
 
-	"username","name","age"
-	"张三1","18","zhangsan1"
-	"张三5","28","zhangsan5"
-	"张三4","38","zhangsan4"
-	"张三6","48","zhangsan6"
-
+	"age","name","username"
+	"18","张三1","zhangsan1"
+	"28","张三5","zhangsan5"
+	"38","张三4","zhangsan4"
+	"48","张三6","zhangsan6"
 ```
 
 **此时可以使用 excel 打开** 
@@ -198,7 +196,7 @@ feilong:
 
 ## 3.处理乱码
 
-默认输出的csv编码格式是utf-8,有时候由于操作系统原因,可能使用excel打开csv文件,会显示乱码,这时候我们可以设置编码来解决
+默认输出的csv编码格式是`utf-8`,有时候由于操作系统原因,可能使用excel打开csv文件,会显示乱码,这时候我们可以设置编码来解决
 
 
 **示例代码:** 
@@ -218,22 +216,10 @@ feilong:
     }
 ```
 
-**生成 csv 内容如下:** 
-
-
-```JAVA
-
-	"age","name","username"
-	"18","张三1","zhangsan1"
-	"28","张三5","zhangsan5"
-	"38","张三4","zhangsan4"
-	"48","张三6","zhangsan6"
-
-```
-
 **此时可以使用 excel 完美打开** 
 
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer-encode.png) 
+
 
 ## 4.使用 bean自动转换 生成CSV
 
@@ -241,11 +227,9 @@ feilong:
 > 我想要对 生成的header 重命名以及排序呢?
 
 feilong:
-> 这个要求不过分~
+> 这个要求不过分~,来来来,我们这么玩儿
 
-来来来,我们这么玩儿:
-
-如果需要定制生成的csv的标题以及顺序,可以使用  `@CsvColumn`
+默认程序以 propertyName 的顺序排序,如果需要定制生成的csv的标题以及顺序,可以使用  `@CsvColumn`
 
 ```JAVA
 
@@ -270,7 +254,6 @@ feilong:
 	    //getter 略
 	}
 
-
 ```
 
 **示例代码:** 
@@ -280,15 +263,12 @@ feilong:
 	private final CsvWrite csvWrite = new DefaultCsvWrite();
 
     @Test
-    public void testWrite1(){
-        String url = "d:/1.csv";
-        BeanCsvConfig beanCsvConfig = new BeanCsvConfig(CharsetType.GBK);
-        List<User> list = ConvertUtil.toList(
-                        new User("zhangsan1", "张三1", 18),
-                        new User("zhangsan5", "张三5", 28),
-                        new User("zhangsan4", "张三'4", 38),
-                        new User("zhangsan6", "张三\"6", 48));
-        csvWrite.write(url, list, beanCsvConfig);
+    public void testWrite3(){
+        String url = "d:/writeBean-encode.csv";
+
+        BeanCsvConfig<User> beanCsvConfig = new BeanCsvConfig<>(User.class);
+        beanCsvConfig.setEncode(CharsetType.GBK);
+        csvWrite.write(url, buildTestData(), beanCsvConfig);
         DesktopUtil.open(url);
     }
 ```
@@ -301,14 +281,13 @@ feilong:
 	"usern ame","a ge","名字"
 	"zhangsan1","18","张三1"
 	"zhangsan5","28","张三5"
-	"zhangsan4","38","张三'4"
-	"zhangsan6","48","张三""6"
-
+	"zhangsan4","38","张三4"
+	"zhangsan6","48","张三6"
 ```
 
 **此时可以使用 excel 完美打开** 
 
-![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer.png) 
+![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer-CsvColumn.png) 
 
 #特别说明
 
