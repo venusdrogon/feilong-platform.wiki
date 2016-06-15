@@ -105,7 +105,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/array.png) 
 
-## 使用 bean自动转换 生成CSV
+## 2.使用 bean自动转换 生成CSV
 
 
 如果需要定制 生成的csv 的标题以及 顺序,可以使用  `@CsvColumn`
@@ -172,6 +172,17 @@ Reduce development, Release ideas (减少开发,释放思想)
 此时可以使用 excel 完美打开
 
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer.png) 
+
+#特别说明
+
+以上代码 ,所有 
+
+```JAVA
+
+	private final CsvWrite csvWrite = new DefaultCsvWrite();
+```
+
+的地方, 都可以使用spring IOC来管理
 
 
 #说明
