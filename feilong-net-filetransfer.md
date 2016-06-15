@@ -184,6 +184,16 @@ fileTransfer-ftp.properties (用于ftp)
 ## 4.step4 这样,就可以调用方法了
 以后如果需要 ftp 切换到 sftp,仅需要更换 @Qualifier 值以及目录参数 就可以了 
 
+# about FileTransfer
+
+该接口,提供四个方法
+
+![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/FileTransfer.png) 
+
+
+
+
+
 #说明
 
 1. 基于`Apache2` 协议,您可以下载代码用于闭源项目,但每个修改的过的文件必须放置版权说明;
