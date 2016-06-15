@@ -143,6 +143,19 @@ feilong:
 
 ```
 
+**再准备下测试数据 :** 
+
+```JAVA
+
+    private List<User> buildTestData(){
+        return ConvertUtil.toList(
+                        new User("zhangsan1", "张三1", 18),
+                        new User("zhangsan5", "张三5", 28),
+                        new User("zhangsan4", "张三4", 38),
+                        new User("zhangsan6", "张三6", 48));
+    }
+```
+
 **示例代码:** 
 
 ```XML
@@ -150,15 +163,10 @@ feilong:
 	private final CsvWrite csvWrite = new DefaultCsvWrite();
 
     @Test
-    public void testWrite1(){
-        String url = "d:/1.csv";
-        BeanCsvConfig beanCsvConfig = new BeanCsvConfig(CharsetType.GBK);
-        List<User> list = ConvertUtil.toList(
-                        new User("zhangsan1", "张三1", 18),
-                        new User("zhangsan5", "张三5", 28),
-                        new User("zhangsan4", "张三'4", 38),
-                        new User("zhangsan6", "张三\"6", 48));
-        csvWrite.write(url, list, beanCsvConfig);
+    public void testWrite2(){
+        String url = "d:/writeBean.csv";
+
+        csvWrite.write(url, buildTestData());
         DesktopUtil.open(url);
     }
 ```
@@ -168,19 +176,66 @@ feilong:
 
 ```JAVA
 
-	"usern ame","a ge","名字"
-	"zhangsan1","18","张三1"
-	"zhangsan5","28","张三5"
-	"zhangsan4","38","张三'4"
-	"zhangsan6","48","张三""6"
+	"username","name","age"
+	"张三1","18","zhangsan1"
+	"张三5","28","zhangsan5"
+	"张三4","38","zhangsan4"
+	"张三6","48","zhangsan6"
+
+```
+
+**此时可以使用 excel 打开** 
+
+![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer-base.png) 
+
+
+黄总:
+> 咦,能打开, 乱码啦~~
+
+feilong:
+> 莫急,往下看
+
+
+## 3.处理乱码
+
+默认输出的csv编码格式是utf-8,有时候由于操作系统原因,可能使用excel打开csv文件,会显示乱码,这时候我们可以设置编码来解决
+
+
+**示例代码:** 
+
+```XML
+
+	private final CsvWrite csvWrite = new DefaultCsvWrite();
+
+    @Test
+    public void testWrite3(){
+        String url = "d:/writeBean2-encode.csv";
+
+        BeanCsvConfig<User> beanCsvConfig = new BeanCsvConfig<>(User.class);
+        beanCsvConfig.setEncode(CharsetType.GBK);
+        csvWrite.write(url, buildTestData(), beanCsvConfig);
+        DesktopUtil.open(url);
+    }
+```
+
+**生成 csv 内容如下:** 
+
+
+```JAVA
+
+	"age","name","username"
+	"18","张三1","zhangsan1"
+	"28","张三5","zhangsan5"
+	"38","张三4","zhangsan4"
+	"48","张三6","zhangsan6"
 
 ```
 
 **此时可以使用 excel 完美打开** 
 
-![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer.png) 
+![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer-encode.png) 
 
-## 3.使用 bean自动转换 生成CSV
+## 4.使用 bean自动转换 生成CSV
 
 黄总:
 > 我想要对 生成的header 重命名以及排序呢?
