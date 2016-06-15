@@ -65,65 +65,9 @@ Reduce development, Release ideas (减少开发,释放思想)
 ```
 
 # SFTP 篇 
-		
-1.引入 spring-fileTransfer.xml
 
-```XML
-		
-		<util:properties id="p_ftp" location="classpath:config/fileTransfer-ftp.properties"></util:properties>
-		<util:properties id="p_sftp" location="classpath:config/fileTransfer-sftp.properties"></util:properties>
-		 
-		<util:properties id="p_sftp-sshConfig" location="classpath:config/fileTransfer-sftp-sshConfig.properties"></util:properties>
-		 
-		<!-- ftp -->
-		<bean id="nikeFTPFileTransfer" class="com.feilong.tools.net.filetransfer.FTPFileTransfer">
-			<property name="hostName" value="#{p_ftp['fileTransfer.ftp.hostName']}" />
-			<property name="userName" value="#{p_ftp['fileTransfer.ftp.userName']}" />
-			<property name="password">
-				<value><![CDATA[#{p_ftp['fileTransfer.ftp.password']}]]></value>
-			</property>
-			<property name="ftpClient">
-				<!-- FTPClient -->
-				<bean class="org.apache.commons.net.ftp.FTPClient">
-					<property name="controlEncoding" value="#{p_ftp['fileTransfer.ftp.FTPClient.controlEncoding']}" />
-					<property name="defaultPort" value="#{p_ftp['fileTransfer.ftp.FTPClient.defaultPort']}" />
-					<property name="dataTimeout" value="#{p_ftp['fileTransfer.ftp.FTPClient.dataTimeout']}" />
-				</bean>
-			</property>
-		</bean>
-		 
-		<!-- sftp -->
-		<bean id="sftpUtil" class="com.feilong.tools.net.filetransfer.SFTPFileTransfer">
-			<property name="hostName" value="#{p_sftp['fileTransfer.sftp.hostName']}" />
-			<property name="userName" value="#{p_sftp['fileTransfer.sftp.userName']}" />
-			<property name="password">
-				<value><![CDATA[#{p_sftp['fileTransfer.sftp.password']}]]></value>
-			</property>
-			<property name="port" value="#{p_sftp['fileTransfer.sftp.port']}" />
-			<property name="connectTimeout" value="#{p_sftp['fileTransfer.sftp.connectTimeout']}" />
-		 
-			<property name="sshConfig" ref="p_sftp-sshConfig" />
-		</bean>
-```		  
-定义好 ftp功能, sftp功能
-		
-		
-3.设置 参数配置properties
+## 1.首先我们准备参数配置properties
 			
-fileTransfer-ftp.properties  (用于ftp)
-			
-```JAVA		
-	
-	fileTransfer.ftp.hostName=********
-	fileTransfer.ftp.userName=********
-	fileTransfer.ftp.password=********
-	 
-	#可以解决 FTPClient的listNames方法得到当前目录下所有文件的列表.  中文文件名是乱码. 
-	fileTransfer.ftp.FTPClient.controlEncoding=gbk
-	fileTransfer.ftp.FTPClient.defaultPort=21
-	fileTransfer.ftp.FTPClient.dataTimeout=120000
-```
-			 
 fileTransfer-sftp.properties   (用于sftp)
 		
 ```JAVA	
@@ -141,21 +85,100 @@ fileTransfer-sftp.properties   (用于sftp)
 	
 	StrictHostKeyChecking=no
 ```
-			
-4.需要使用文件传输的 manager类 上 引用 spring bean
 		
-使用 @Qualifier来精确指定bean
+## 2.step2, 我们准备spring-fileTransfer.xml
+
+```XML
+		
+		<util:properties id="p_sftp" location="classpath:config/fileTransfer-sftp.properties"></util:properties>
+		 
+		<util:properties id="p_sftp-sshConfig" location="classpath:config/fileTransfer-sftp-sshConfig.properties"></util:properties>
+		 
+		<!-- sftp -->
+		<bean id="sftpFileTransfer" class="com.feilong.tools.net.filetransfer.SFTPFileTransfer">
+			<property name="hostName" value="#{p_sftp['fileTransfer.sftp.hostName']}" />
+			<property name="userName" value="#{p_sftp['fileTransfer.sftp.userName']}" />
+			<property name="password">
+				<value><![CDATA[#{p_sftp['fileTransfer.sftp.password']}]]></value>
+			</property>
+			<property name="port" value="#{p_sftp['fileTransfer.sftp.port']}" />
+			<property name="connectTimeout" value="#{p_sftp['fileTransfer.sftp.connectTimeout']}" />
+		 
+			<property name="sshConfig" ref="p_sftp-sshConfig" />
+		</bean>
+```		  
+		
+## 3.step3.需要使用文件传输的 manager类 上 引用 spring bean
+		
+使用 `@Qualifier`来精确指定bean
 		
 ```JAVA
 
 	@Autowired
-	@Qualifier("sftpUtil")  //  @Qualifier("nikeFTPFileTransfer")
+	@Qualifier("sftpFileTransfer") 
 	private FileTransfer        fileTransfer;
 ```
 		
-5.这样,就可以调用方法了(见上文中的特点部分)
-以后 如果需要 ftp 切换到 sftp,仅需要更换 @Qualifier 值以及目录参数 就可以了 
+## 4.step4 这样,就可以调用方法了
+以后如果需要 ftp 切换到 sftp,仅需要更换 @Qualifier 值以及目录参数 就可以了 
 
+
+# FTP 篇 
+
+## 1.首先我们准备参数配置properties
+			
+fileTransfer-ftp.properties (用于ftp)
+			
+```JAVA		
+	
+	fileTransfer.ftp.hostName=********
+	fileTransfer.ftp.userName=********
+	fileTransfer.ftp.password=********
+	 
+	#可以解决 FTPClient的listNames方法得到当前目录下所有文件的列表.  中文文件名是乱码. 
+	fileTransfer.ftp.FTPClient.controlEncoding=gbk
+	fileTransfer.ftp.FTPClient.defaultPort=21
+	fileTransfer.ftp.FTPClient.dataTimeout=120000
+```
+		
+## 2.step2, 我们准备spring-fileTransfer.xml
+
+```XML
+		
+		<util:properties id="p_ftp" location="classpath:config/fileTransfer-ftp.properties"></util:properties>
+		 
+		<!-- ftp -->
+		<bean id="ftpFileTransfer" class="com.feilong.tools.net.filetransfer.FTPFileTransfer">
+			<property name="hostName" value="#{p_ftp['fileTransfer.ftp.hostName']}" />
+			<property name="userName" value="#{p_ftp['fileTransfer.ftp.userName']}" />
+			<property name="password">
+				<value><![CDATA[#{p_ftp['fileTransfer.ftp.password']}]]></value>
+			</property>
+			<property name="ftpClient">
+				<!-- FTPClient -->
+				<bean class="org.apache.commons.net.ftp.FTPClient">
+					<property name="controlEncoding" value="#{p_ftp['fileTransfer.ftp.FTPClient.controlEncoding']}" />
+					<property name="defaultPort" value="#{p_ftp['fileTransfer.ftp.FTPClient.defaultPort']}" />
+					<property name="dataTimeout" value="#{p_ftp['fileTransfer.ftp.FTPClient.dataTimeout']}" />
+				</bean>
+			</property>
+		</bean>
+		 
+```		  
+		
+## 3.step3.需要使用文件传输的 manager类 上 引用 spring bean
+		
+使用 `@Qualifier`来精确指定bean
+		
+```JAVA
+
+	@Autowired
+	@Qualifier("ftpFileTransfer")
+	private FileTransfer        fileTransfer;
+```
+		
+## 4.step4 这样,就可以调用方法了
+以后如果需要 ftp 切换到 sftp,仅需要更换 @Qualifier 值以及目录参数 就可以了 
 
 #说明
 
