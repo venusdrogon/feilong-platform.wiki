@@ -66,6 +66,8 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 # 使用
 
+## 1. 数组 生成CSV
+
 ```XML
 
 	private final CsvWrite      csvWrite = new DefaultCsvWrite();
@@ -103,7 +105,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/array.png) 
 
-# 使用 bean自动转换
+## 使用 bean自动转换 生成CSV
 
 
 如果需要定制 生成的csv 的标题以及 顺序,可以使用  `@CsvColumn`
