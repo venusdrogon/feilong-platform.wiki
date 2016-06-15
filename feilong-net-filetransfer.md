@@ -164,7 +164,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 		</bean>
 ```		  
 		
-## 3.step3.需要使用文件传输的 manager类 上 引用 spring bean
+## 3.step3.需要使用文件传输的manager类上引用spring bean
 		
 使用 `@Qualifier`来精确指定bean
 		
@@ -175,7 +175,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 	private FileTransfer        fileTransfer;
 ```
 		
-## 4.step4 这样,就可以调用方法了
+## 4.step4 这样就可以调用方法了
 以后如果需要 ftp 切换到 sftp,仅需要更换 `@Qualifier` 值以及`目录参数` 就可以了 
 
 
@@ -224,7 +224,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 		 
 ```		  
 		
-## 3.step3.需要使用文件传输的 manager类 上 引用 spring bean
+## 3.step3.需要使用文件传输的manager类上引用spring bean
 		
 使用 `@Qualifier`来精确指定bean
 		
@@ -235,7 +235,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 	private FileTransfer        fileTransfer;
 ```
 		
-## 4.step4 这样,就可以调用方法了
+## 4.step4 这样就可以调用方法了
 以后如果需要 ftp 切换到 sftp,仅需要更换 `@Qualifier` 值以及`目录参数` 就可以了 
 
 # about FileTransfer
