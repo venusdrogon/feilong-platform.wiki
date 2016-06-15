@@ -76,7 +76,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 		<util:properties id="p_sftp-sshConfig" location="classpath:config/fileTransfer-sftp-sshConfig.properties"></util:properties>
 		 
 		<!-- ftp -->
-		<bean id="nikeFTPUtil" class="com.feilong.tools.net.FTPUtil">
+		<bean id="nikeFTPFileTransfer" class="com.feilong.tools.net.filetransfer.FTPFileTransfer">
 			<property name="hostName" value="#{p_ftp['fileTransfer.ftp.hostName']}" />
 			<property name="userName" value="#{p_ftp['fileTransfer.ftp.userName']}" />
 			<property name="password">
@@ -93,7 +93,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 		</bean>
 		 
 		<!-- sftp -->
-		<bean id="nikeSFTPUtil" class="com.feilong.tools.net.SFTPUtil">
+		<bean id="sftpUtil" class="com.feilong.tools.net.filetransfer.SFTPFileTransfer">
 			<property name="hostName" value="#{p_sftp['fileTransfer.sftp.hostName']}" />
 			<property name="userName" value="#{p_sftp['fileTransfer.sftp.userName']}" />
 			<property name="password">
@@ -142,20 +142,19 @@ fileTransfer-sftp.properties   (用于sftp)
 	StrictHostKeyChecking=no
 ```
 			
-4.需要使用 文件传输的 manager类 上 引用 spring bean
+4.需要使用文件传输的 manager类 上 引用 spring bean
 		
 使用 @Qualifier来精确指定bean
 		
 ```JAVA
 
 	@Autowired
-	@Qualifier("nikeSFTPUtil")  //  @Qualifier("nikeFTPUtil")
+	@Qualifier("sftpUtil")  //  @Qualifier("nikeFTPFileTransfer")
 	private FileTransfer        fileTransfer;
 ```
 		
-5.这样, 就可以调用方法了(见上文中的特点部分)
+5.这样,就可以调用方法了(见上文中的特点部分)
 以后 如果需要 ftp 切换到 sftp,仅需要更换 @Qualifier 值以及目录参数 就可以了 
-		
 
 
 #说明
