@@ -58,7 +58,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 	*   多个不定路径文件夹上传 
 	![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/upload.png)
  
-	**3.2	下载 功能 ** 
+	**3.2	下载 功能**  
 	*   单个文件下载 
 	*   整个文件夹下载 
 	*   多个不定路径文件下载 
