@@ -233,16 +233,20 @@ Reduce development, Release ideas (减少开发,释放思想)
 		<util:properties id="p_sftp-sshConfig" location="classpath:config/fileTransfer-sftp-sshConfig.properties"></util:properties>
 		 
 		<!-- sftp -->
-		<bean id="sftpFileTransfer" class="com.feilong.tools.net.filetransfer.SFTPFileTransfer">
-			<property name="hostName" value="#{p_sftp['fileTransfer.sftp.hostName']}" />
-			<property name="userName" value="#{p_sftp['fileTransfer.sftp.userName']}" />
-			<property name="password">
-				<value><![CDATA[#{p_sftp['fileTransfer.sftp.password']}]]></value>
+		<bean id="sftpFileTransfer" class="com.feilong.tools.net.filetransfer.sftp.SFTPFileTransfer">
+			<property name="sftpFileTransferConfig">
+				<bean class="com.feilong.tools.net.filetransfer.sftp.SFTPFileTransferConfig">
+					<property name="hostName" value="#{p_sftp['fileTransfer.sftp.hostName']}" />
+					<property name="userName" value="#{p_sftp['fileTransfer.sftp.userName']}" />
+					<property name="password">
+						<value><![CDATA[#{p_sftp['fileTransfer.sftp.password']}]]></value>
+					</property>
+					<property name="port" value="#{p_sftp['fileTransfer.sftp.port']}" />
+	
+					<property name="sessionTimeout" value="#{p_sftp['fileTransfer.sftp.sessionTimeout']}" />
+					<property name="sshConfig" ref="p_sftp-sshConfig" />
+				</bean>
 			</property>
-			<property name="port" value="#{p_sftp['fileTransfer.sftp.port']}" />
-			<property name="sessionTimeout" value="#{p_sftp['fileTransfer.sftp.sessionTimeout']}" />
-		 
-			<property name="sshConfig" ref="p_sftp-sshConfig" />
 		</bean>
 ```		  
 		
@@ -258,6 +262,21 @@ Reduce development, Release ideas (减少开发,释放思想)
 ```
 		
 ## 4.step4 这样就可以调用方法了
+
+```JAVA
+
+    private final String        remoteDirectory = "/home/feilong/test/20160616/201606160101";
+
+    @Override
+    @Test
+    public void upload() throws Exception{
+        String singleLocalFileFullPath = "E:\\1.txt";
+        fileTransfer.upload(remoteDirectory, singleLocalFileFullPath);
+    }
+
+```
+
+
 以后如果需要 ftp 切换到 sftp,仅需要更换 `@Qualifier` 值以及`目录参数` 就可以了 
 
 
@@ -290,18 +309,23 @@ FTP(File Transfer Protocol, FTP)是TCP/IP网络上两台计算机传送文件的
 		<util:properties id="p_ftp" location="classpath:config/fileTransfer-ftp.properties"></util:properties>
 		 
 		<!-- ftp -->
-		<bean id="ftpFileTransfer" class="com.feilong.tools.net.filetransfer.FTPFileTransfer">
-			<property name="hostName" value="#{p_ftp['fileTransfer.ftp.hostName']}" />
-			<property name="userName" value="#{p_ftp['fileTransfer.ftp.userName']}" />
-			<property name="password">
-				<value><![CDATA[#{p_ftp['fileTransfer.ftp.password']}]]></value>
+		<bean id="ftpFileTransfer" class="com.feilong.tools.net.filetransfer.ftp.FTPFileTransfer">
+			<property name="ftpFileTransferConfig">
+				<bean class="com.feilong.tools.net.filetransfer.ftp.FTPFileTransferConfig">
+					<property name="hostName" value="#{p_ftp['ftpFileTransfer.ftp.hostName']}" />
+					<property name="userName" value="#{p_ftp['ftpFileTransfer.ftp.userName']}" />
+					<property name="password">
+						<value><![CDATA[#{p_ftp['ftpFileTransfer.ftp.password']}]]></value>
+					</property>
+				</bean>
 			</property>
+	
 			<property name="ftpClient">
 				<!-- FTPClient -->
 				<bean class="org.apache.commons.net.ftp.FTPClient">
-					<property name="controlEncoding" value="#{p_ftp['fileTransfer.ftp.FTPClient.controlEncoding']}" />
-					<property name="defaultPort" value="#{p_ftp['fileTransfer.ftp.FTPClient.defaultPort']}" />
-					<property name="dataTimeout" value="#{p_ftp['fileTransfer.ftp.FTPClient.dataTimeout']}" />
+					<property name="controlEncoding" value="#{p_ftp['ftpFileTransfer.ftp.FTPClient.controlEncoding']}" />
+					<property name="defaultPort" value="#{p_ftp['ftpFileTransfer.ftp.FTPClient.defaultPort']}" />
+					<property name="dataTimeout" value="#{p_ftp['ftpFileTransfer.ftp.FTPClient.dataTimeout']}" />
 				</bean>
 			</property>
 		</bean>
@@ -320,6 +344,27 @@ FTP(File Transfer Protocol, FTP)是TCP/IP网络上两台计算机传送文件的
 ```
 		
 ## 4.step4 这样就可以调用方法了
+
+```JAVA
+
+
+    @Override
+    @Test
+    public void deleteDirEmpty() throws Exception{
+        String remoteAbsolutePath = "/webstore/InlineSales_Test/a/";
+        fileTransfer.delete(remoteAbsolutePath);
+    }
+
+    @Override
+    @Test
+    public void deleteNotExist() throws Exception{
+        String remoteAbsolutePath = "/webstore/InlineSales_Test/2011-07-051/";
+        fileTransfer.delete(remoteAbsolutePath);
+    }
+
+
+```
+
 以后如果需要 ftp 切换到 sftp,仅需要更换 `@Qualifier` 值以及`目录参数` 就可以了 
 
 # about FileTransfer
@@ -329,6 +374,106 @@ FTP(File Transfer Protocol, FTP)是TCP/IP网络上两台计算机传送文件的
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/FileTransfer.png) 
 
 具体可以参见 类的 javadoc
+
+
+```JAVA
+
+
+    /**
+     * 打开一次链接,将一批远程文件/文件夹循环下载到本地目录.
+     * 
+     * <pre class="code">
+     * 
+     * String[] remotePaths = {&quot;/webstore/InlineSales_Test/nikestore_china_cancel20130103.csv&quot,&quot;/webstore/InlineSales_Test/test&quot;};
+     * String   localAbsoluteDirectoryPath  = &quot;E:\\test\\1&quot;;
+     * 
+     * 如果 localAbsoluteDirectoryPath 不存在, 会级联创建
+     * 
+     * 如果  remotePath 是个文件(file), 会将此文件 直接下载到 localAbsoluteDirectoryPath 目录下面
+     * 如果  remotePath 是个文件夹(Directory), 首先 会先在 localAbsoluteDirectoryPath 下面创建同名文件夹,并<b>递归下载</b>文件(相当于整个文件夹下载下来)
+     * 
+     * </pre>
+     *
+     * @param localAbsoluteDirectoryPath
+     *            本地绝对的目录,如果不存在 支持级联创建 <br>
+     *            不能为 Null Or Empty,否则 {@link IllegalArgumentException}
+     * @param remotePaths
+     *            一批 远程文件远程路径 可以是文件 也可以文件夹 <br>
+     *            不能为 Null Or Empty,否则 {@link IllegalArgumentException}<br>
+     *            任意一个值 Null Or Empty, {@link IllegalArgumentException}
+     */
+    void download(String localAbsoluteDirectoryPath,String...remotePaths);
+
+    /**
+     * 支持将多个不定路径文件上传到远程文件夹.
+     * 
+     * <pre class="code">
+     * 
+     * String[] batchLocalFileFullPaths = { "E:\\test", "E:\\1.jpg" };
+     * 
+     * String remoteDirectory = "/webstore/InlineSales_Test/2011-07-05/";
+     * </pre>
+     * 
+     * <p>
+     * 如果 localFileFullPath 是个文件(file), 会将此文件直接上传到 remoteDirectory 目录下面<br>
+     * 如果 localFileFullPath 是个文件夹(Directory), 首先会先在 remoteDirectory 下面创建同名文件夹,并<b>递归上传</b>文件(相当于整个文件夹上传)
+     * 注:新的文件的名称和你上传文件的名称一样的,也就是,你传的什么名称文件/文件夹 到服务器就是什么名称文件/文件夹 <br>
+     * </p>
+     *
+     * @param remoteDirectory
+     *            远程文件夹名称,你要传到哪个文件夹下面
+     * @param batchLocalFileFullPaths
+     *            上传的文件名(数组),全路径 <br>
+     *            不能为 Null Or Empty,否则 {@link IllegalArgumentException}<br>
+     *            任意一个值 Null Or Empty, {@link IllegalArgumentException}<br>
+     *            任意一个值localFileFullPath文件不存在, {@link IllegalArgumentException}
+     * @return 全部成功返回true,否则一旦有失败则返回false<br>
+     *         如果 <code>remoteDirectory</code> 是null,抛出 {@link NullPointerException}<br>
+     *         如果 <code>remoteDirectory</code> 是blank,抛出 {@link IllegalArgumentException}<br>
+     */
+    boolean upload(String remoteDirectory,String...batchLocalFileFullPaths);
+
+    /**
+     * 删除远程的一组文件.
+     * 
+     * <p>
+     * tips:不管是windows还是linux、unix,都不能在同一目录结构下创建同名的文件夹和文件
+     * </p>
+     * 
+     * <pre class="code">
+     * String[] remoteAbsolutePaths={"/webstore/InlineSales_Test/2011-07-05/test","/webstore/InlineSales_Test/2011-07-05/1.cvs"};
+     *  
+     *  如果  remoteAbsolutePath 是个文件(file), 会将此文件直接删除
+     *  如果  remoteAbsolutePath 是个文件夹(Directory),首先<b>递归删除</b>该文件夹下面 所有的文件/文件夹再删除此文件夹
+     * 
+     * 注意:unsupported delete '/'remotePath  (危险)
+     * </pre>
+     * 
+     * @param remoteAbsolutePaths
+     *            一组文件,绝对路径 <br>
+     *            不能为 Null Or Empty,否则 {@link IllegalArgumentException}<br>
+     *            任意一个值 Null Or Empty, {@link IllegalArgumentException}<br>
+     *            任意一个值= / , {@link IllegalArgumentException} 危险!!
+     * @return 删除成功返回true,否则false<br>
+     *         不支持 删除全部 危险<br>
+     *         一旦 有一个文件 null or empty 抛错
+     */
+    boolean delete(String...remoteAbsolutePaths);
+
+    /**
+     * 获得某特定文件夹下面指定文件名相关信息.
+     *
+     * @param remotePath
+     *            远程地址
+     * @param fileNames
+     *            文件名称组
+     * @return 如果fileNames 有文件不在 remotePath 路径下面, 则返回的map中这条数据的value 是null
+     */
+    Map<String, FileInfoEntity> getFileEntityMap(String remotePath,String[] fileNames);
+
+
+
+```
 
 #说明
 
