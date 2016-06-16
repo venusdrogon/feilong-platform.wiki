@@ -132,29 +132,29 @@ Reduce development, Release ideas (减少开发,释放思想)
 	*   多个不定路径文件删除 
 	*   多个不定路径文件夹删除 
 	
-		```JAVA
-		
-		    /**
-		     * 删除单个文件
-		     */
-		    @Override
-		    @Test
-		    public void delete() throws Exception{
-		        String remoteAbsolutePath = "/webstore/InlineSales_Test/2011-07-05/1.jpg";
-		        fileTransfer.delete(remoteAbsolutePath);
-		    }
-		
-		    /**
-		     * 删除整个目录
-		     */
-		    @Override
-		    @Test
-		    public void deleteDir() throws Exception{
-		        String remoteAbsolutePath = "/webstore/InlineSales_Test/2011-07-05/test";
-		        fileTransfer.delete(remoteAbsolutePath);
-		    }
-		
-		```
+	```JAVA
+	
+	    /**
+	     * 删除单个文件
+	     */
+	    @Override
+	    @Test
+	    public void delete() throws Exception{
+	        String remoteAbsolutePath = "/webstore/InlineSales_Test/2011-07-05/1.jpg";
+	        fileTransfer.delete(remoteAbsolutePath);
+	    }
+	
+	    /**
+	     * 删除整个目录
+	     */
+	    @Override
+	    @Test
+	    public void deleteDir() throws Exception{
+	        String remoteAbsolutePath = "/webstore/InlineSales_Test/2011-07-05/test";
+	        fileTransfer.delete(remoteAbsolutePath);
+	    }
+	
+	```
 	
 4.	快速切换 ftp和sftp模式
 
@@ -228,26 +228,26 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 ```XML
 		
-		<util:properties id="p_sftp" location="classpath:config/fileTransfer-sftp.properties"></util:properties>
-		 
-		<util:properties id="p_sftp-sshConfig" location="classpath:config/fileTransfer-sftp-sshConfig.properties"></util:properties>
-		 
-		<!-- sftp -->
-		<bean id="sftpFileTransfer" class="com.feilong.tools.net.filetransfer.sftp.SFTPFileTransfer">
-			<property name="sftpFileTransferConfig">
-				<bean class="com.feilong.tools.net.filetransfer.sftp.SFTPFileTransferConfig">
-					<property name="hostName" value="#{p_sftp['fileTransfer.sftp.hostName']}" />
-					<property name="userName" value="#{p_sftp['fileTransfer.sftp.userName']}" />
-					<property name="password">
-						<value><![CDATA[#{p_sftp['fileTransfer.sftp.password']}]]></value>
-					</property>
-					<property name="port" value="#{p_sftp['fileTransfer.sftp.port']}" />
+	<util:properties id="p_sftp" location="classpath:config/fileTransfer-sftp.properties"></util:properties>
+	 
+	<util:properties id="p_sftp-sshConfig" location="classpath:config/fileTransfer-sftp-sshConfig.properties"></util:properties>
+	 
+	<!-- sftp -->
+	<bean id="sftpFileTransfer" class="com.feilong.tools.net.filetransfer.sftp.SFTPFileTransfer">
+		<property name="sftpFileTransferConfig">
+			<bean class="com.feilong.tools.net.filetransfer.sftp.SFTPFileTransferConfig">
+				<property name="hostName" value="#{p_sftp['fileTransfer.sftp.hostName']}" />
+				<property name="userName" value="#{p_sftp['fileTransfer.sftp.userName']}" />
+				<property name="password">
+					<value><![CDATA[#{p_sftp['fileTransfer.sftp.password']}]]></value>
+				</property>
+				<property name="port" value="#{p_sftp['fileTransfer.sftp.port']}" />
 	
-					<property name="sessionTimeout" value="#{p_sftp['fileTransfer.sftp.sessionTimeout']}" />
-					<property name="sshConfig" ref="p_sftp-sshConfig" />
-				</bean>
-			</property>
-		</bean>
+				<property name="sessionTimeout" value="#{p_sftp['fileTransfer.sftp.sessionTimeout']}" />
+				<property name="sshConfig" ref="p_sftp-sshConfig" />
+			</bean>
+		</property>
+	</bean>
 ```		  
 		
 ## 3.step3.需要使用文件传输的manager类上注入bean
@@ -282,7 +282,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 # FTP 篇 
 
-FTP(File Transfer Protocol, FTP)是TCP/IP网络上两台计算机传送文件的协议,FTP是在TCP/IP网络和INTERNET上最早使用的协议之一,它属于网络协议组的应用层.
+`FTP(File Transfer Protocol, FTP)`是TCP/IP网络上两台计算机传送文件的协议,FTP是在TCP/IP网络和INTERNET上最早使用的协议之一,它属于网络协议组的应用层.
 
 ## 1.step1.首先我们准备参数配置文件
 			
@@ -306,29 +306,29 @@ FTP(File Transfer Protocol, FTP)是TCP/IP网络上两台计算机传送文件的
 
 ```XML
 		
-		<util:properties id="p_ftp" location="classpath:config/fileTransfer-ftp.properties"></util:properties>
-		 
-		<!-- ftp -->
-		<bean id="ftpFileTransfer" class="com.feilong.tools.net.filetransfer.ftp.FTPFileTransfer">
-			<property name="ftpFileTransferConfig">
-				<bean class="com.feilong.tools.net.filetransfer.ftp.FTPFileTransferConfig">
-					<property name="hostName" value="#{p_ftp['ftpFileTransfer.ftp.hostName']}" />
-					<property name="userName" value="#{p_ftp['ftpFileTransfer.ftp.userName']}" />
-					<property name="password">
-						<value><![CDATA[#{p_ftp['ftpFileTransfer.ftp.password']}]]></value>
-					</property>
-				</bean>
-			</property>
+	<util:properties id="p_ftp" location="classpath:config/fileTransfer-ftp.properties"></util:properties>
+	 
+	<!-- ftp -->
+	<bean id="ftpFileTransfer" class="com.feilong.tools.net.filetransfer.ftp.FTPFileTransfer">
+		<property name="ftpFileTransferConfig">
+			<bean class="com.feilong.tools.net.filetransfer.ftp.FTPFileTransferConfig">
+				<property name="hostName" value="#{p_ftp['ftpFileTransfer.ftp.hostName']}" />
+				<property name="userName" value="#{p_ftp['ftpFileTransfer.ftp.userName']}" />
+				<property name="password">
+					<value><![CDATA[#{p_ftp['ftpFileTransfer.ftp.password']}]]></value>
+				</property>
+			</bean>
+		</property>
 	
-			<property name="ftpClient">
-				<!-- FTPClient -->
-				<bean class="org.apache.commons.net.ftp.FTPClient">
-					<property name="controlEncoding" value="#{p_ftp['ftpFileTransfer.ftp.FTPClient.controlEncoding']}" />
-					<property name="defaultPort" value="#{p_ftp['ftpFileTransfer.ftp.FTPClient.defaultPort']}" />
-					<property name="dataTimeout" value="#{p_ftp['ftpFileTransfer.ftp.FTPClient.dataTimeout']}" />
-				</bean>
-			</property>
-		</bean>
+		<property name="ftpClient">
+			<!-- FTPClient -->
+			<bean class="org.apache.commons.net.ftp.FTPClient">
+				<property name="controlEncoding" value="#{p_ftp['ftpFileTransfer.ftp.FTPClient.controlEncoding']}" />
+				<property name="defaultPort" value="#{p_ftp['ftpFileTransfer.ftp.FTPClient.defaultPort']}" />
+				<property name="dataTimeout" value="#{p_ftp['ftpFileTransfer.ftp.FTPClient.dataTimeout']}" />
+			</bean>
+		</property>
+	</bean>
 		 
 ```		  
 		
@@ -347,21 +347,19 @@ FTP(File Transfer Protocol, FTP)是TCP/IP网络上两台计算机传送文件的
 
 ```JAVA
 
-
-    @Override
-    @Test
-    public void deleteDirEmpty() throws Exception{
-        String remoteAbsolutePath = "/webstore/InlineSales_Test/a/";
-        fileTransfer.delete(remoteAbsolutePath);
-    }
-
-    @Override
-    @Test
-    public void deleteNotExist() throws Exception{
-        String remoteAbsolutePath = "/webstore/InlineSales_Test/2011-07-051/";
-        fileTransfer.delete(remoteAbsolutePath);
-    }
-
+	@Override
+	@Test
+	public void deleteDirEmpty() throws Exception{
+	    String remoteAbsolutePath = "/webstore/InlineSales_Test/a/";
+	    fileTransfer.delete(remoteAbsolutePath);
+	}
+	
+	@Override
+	@Test
+	public void deleteNotExist() throws Exception{
+	    String remoteAbsolutePath = "/webstore/InlineSales_Test/2011-07-051/";
+	    fileTransfer.delete(remoteAbsolutePath);
+	}
 
 ```
 
@@ -377,7 +375,6 @@ FTP(File Transfer Protocol, FTP)是TCP/IP网络上两台计算机传送文件的
 
 
 ```JAVA
-
 
     /**
      * 打开一次链接,将一批远程文件/文件夹循环下载到本地目录.
