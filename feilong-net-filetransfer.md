@@ -56,7 +56,43 @@ Reduce development, Release ideas (减少开发,释放思想)
 	*   整个文件夹上传 
 	*   多个不定路径文件上传 
 	*   多个不定路径文件夹上传 
-	![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/upload.png)
+	
+		```JAVA
+		
+			   /**
+			     * 传送单个文件.
+			     */
+			    @Override
+			    @Test
+			    public void upload() throws Exception{
+			        String singleLocalFileFullPath = "E:\\1.txt";
+			        fileTransfer.upload(remoteDirectory, singleLocalFileFullPath);
+			    }
+			
+			    /**
+			     * 传送文件夹.
+			     */
+			    @Override
+			    @Test
+			    public void uploadDir() throws Exception{
+			        String singleLocalFileFullPath = "F:\\2013-12-04-1938";
+			        fileTransfer.upload(remoteDirectory, singleLocalFileFullPath);
+			    }
+			
+			    /**
+			     * 批量传文件.
+			     */
+			    @Override
+			    @Test
+			    public void uploadDirs() throws Exception{
+			        String[] batchLocalFileFullPaths = { "E:\\test", "E:\\1.jpg" };
+			        fileTransfer.upload(remoteDirectory, batchLocalFileFullPaths);
+			
+			        String singleLocalFileFullPath = "E:\\config.jsp";
+			        fileTransfer.upload(remoteDirectory, singleLocalFileFullPath);
+			    }
+		
+		```
  
 	**3.2	下载**  
 	*   单个文件下载 
