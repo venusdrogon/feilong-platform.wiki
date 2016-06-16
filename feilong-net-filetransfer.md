@@ -100,7 +100,31 @@ Reduce development, Release ideas (减少开发,释放思想)
 	*   多个不定路径文件下载 
 	*   多个不定路径文件夹下载 
 	
-	![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/download.png)
+		```JAVA
+		
+		    /**
+		     * 下载单个文件
+		     */
+		    @Override
+		    @Test
+		    public void downloadFile() throws Exception{
+		        String remotePath = "/webstore/InlineSales_Test/nikestore_china_cancel20130103.csv";
+		        String localAbsoluteDirectoryPath = "E:\\test\\1";
+		        fileTransfer.download(remotePath, localAbsoluteDirectoryPath);
+		    }
+		
+		    /**
+		     * 下载整个目录
+		     */
+		    @Override
+		    @Test
+		    public void downloadDir() throws Exception{
+		        String remotePath = "/webstore/InlineSales_Test/2011-07-05";
+		        String localAbsoluteDirectoryPath = "E:\\test\\1";
+		        fileTransfer.download(remotePath, localAbsoluteDirectoryPath);
+		    }
+		
+		```
  
 	**3.3	删除(注:不支持删除  / 根路径)** 
 	*   单个文件删除 
@@ -108,7 +132,29 @@ Reduce development, Release ideas (减少开发,释放思想)
 	*   多个不定路径文件删除 
 	*   多个不定路径文件夹删除 
 	
-	![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/delete.png) 
+		```JAVA
+		
+		    /**
+		     * 删除单个文件
+		     */
+		    @Override
+		    @Test
+		    public void delete() throws Exception{
+		        String remoteAbsolutePath = "/webstore/InlineSales_Test/2011-07-05/1.jpg";
+		        fileTransfer.delete(remoteAbsolutePath);
+		    }
+		
+		    /**
+		     * 删除整个目录
+		     */
+		    @Override
+		    @Test
+		    public void deleteDir() throws Exception{
+		        String remoteAbsolutePath = "/webstore/InlineSales_Test/2011-07-05/test";
+		        fileTransfer.delete(remoteAbsolutePath);
+		    }
+		
+		```
 	
 4.	快速切换 ftp和sftp模式
 
