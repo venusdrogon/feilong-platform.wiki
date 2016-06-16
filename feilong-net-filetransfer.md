@@ -128,7 +128,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 	fileTransfer.sftp.port=22
 	 
 	#默认0 
-	fileTransfer.sftp.connectTimeout=0
+	fileTransfer.sftp.sessionTimeout=0
 
 ```
 
@@ -158,7 +158,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 				<value><![CDATA[#{p_sftp['fileTransfer.sftp.password']}]]></value>
 			</property>
 			<property name="port" value="#{p_sftp['fileTransfer.sftp.port']}" />
-			<property name="connectTimeout" value="#{p_sftp['fileTransfer.sftp.connectTimeout']}" />
+			<property name="sessionTimeout" value="#{p_sftp['fileTransfer.sftp.sessionTimeout']}" />
 		 
 			<property name="sshConfig" ref="p_sftp-sshConfig" />
 		</bean>
