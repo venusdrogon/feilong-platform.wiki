@@ -339,10 +339,10 @@ feilong:
 
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer-noheader.png) 
 
-## 5.排除一些属性
+## 6.排除一些属性
 
 feilong:
-> 我们还可以通过 设置 beanCsvConfig  `excludePropertyNames` 属性来排除某些属性输出成CVS
+> 我们还可以通过 设置 beanCsvConfig  `excludePropertyNames` 属性来设置输出CVS的时候排除某些属性
 
 
 **示例代码:** 
