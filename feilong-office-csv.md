@@ -339,6 +339,48 @@ feilong:
 
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer-noheader.png) 
 
+## 5.排除一些属性
+
+feilong:
+> 我们还可以通过 设置 beanCsvConfig  `excludePropertyNames` 属性来排除某些属性输出成CVS
+
+
+**示例代码:** 
+
+```XML
+
+	private final CsvWrite csvWrite = new DefaultCsvWrite();
+
+    @Test
+    public void testWrite5(){
+        String url = "d:/writeBean-encode-noheader-exclude.csv";
+
+        BeanCsvConfig<User> beanCsvConfig = new BeanCsvConfig<>(User.class);
+        beanCsvConfig.setEncode(CharsetType.GBK);
+        beanCsvConfig.setIsPrintHeaderLine(false);
+        beanCsvConfig.setExcludePropertyNames("name", "age");
+
+        csvWrite.write(url, buildTestData(), beanCsvConfig);
+        DesktopUtil.open(url);
+    }
+```
+
+**生成 csv 内容如下:** 
+
+
+```JAVA
+
+	"zhangsan1"
+	"zhangsan5"
+	"zhangsan4"
+	"zhangsan6"
+
+```
+
+**此时可以使用 excel 完美打开** 
+
+![open](http://venusdrogon.github.io/feilong-platform/mysource/csv/bean-customer-noheader-exclude.png) 
+
 
 
 #特别说明
