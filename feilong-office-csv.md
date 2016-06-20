@@ -1,7 +1,7 @@
 Reduce development, Release ideas (减少开发,释放思想)
 
 [![License](http://img.shields.io/:license-apache-blue.svg)](http://www.apache.org/licenses/LICENSE-2.0.html)
-![build](https://img.shields.io/wercker/ci/wercker/docs.svg "build")
+![build](https://img.shields.io/jenkins/s/https/jenkins.qa.ubuntu.com/precise-desktop-amd64_default.svg "build")
 
 #Welcome to feilong-office-csv
 
