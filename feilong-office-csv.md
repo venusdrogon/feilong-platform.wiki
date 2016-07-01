@@ -19,7 +19,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 	
 		....
 		<properties>
-			<version.feilong-platform>1.7.2</version.feilong-platform>
+			<version.feilong-platform>1.7.3</version.feilong-platform>
 			....
 		</properties>
 		
