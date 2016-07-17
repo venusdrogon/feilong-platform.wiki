@@ -7,6 +7,10 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 `文件传输工具类`
 
+
+
+[TOC]
+
 # 简介:
 
 文件传输 是开发中常见的功能,使用 `feilong-net-filetransfer` 可以大幅度减少开发工作量
@@ -14,130 +18,130 @@ Reduce development, Release ideas (减少开发,释放思想)
 市面上流传的工具类,有以下缺点:
 
 1.  比较分散孤立(即独立封装ftp 独立封装sftp 两者没有任何关系)
-1.  参数硬编码在java 类里面
- 
+2.  参数硬编码在java 类里面
+
 基于上面缺点,不利于做ftp 和sftp 的快速切换,以及修改参数配置
 
 最近xxx项目就有需求,原来传递数据使用的 ftp,现在需要改成sftp,两者区别还是蛮大的
 
 
 # 飞龙文件传输特点:
- 
-1.	支持`spring DI` 配置参数
- 
-2.	完备详细的log输出
 
-	![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/log.png) 
+1. 支持`spring DI` 配置参数
 
- 
-3.	支持常用功能,API简单易懂
- 
-	**3.1 	上传** 
-	*   单个文件上传 
-	*   整个文件夹上传 
-	*   多个不定路径文件上传 
-	*   多个不定路径文件夹上传 
-	
-		```JAVA
-		
-			   /**
-			     * 传送单个文件.
-			     */
-			    @Override
-			    @Test
-			    public void upload() throws Exception{
-			        String singleLocalFileFullPath = "E:\\1.txt";
-			        fileTransfer.upload(remoteDirectory, singleLocalFileFullPath);
-			    }
-			
-			    /**
-			     * 传送文件夹.
-			     */
-			    @Override
-			    @Test
-			    public void uploadDir() throws Exception{
-			        String singleLocalFileFullPath = "F:\\2013-12-04-1938";
-			        fileTransfer.upload(remoteDirectory, singleLocalFileFullPath);
-			    }
-			
-			    /**
-			     * 批量传文件.
-			     */
-			    @Override
-			    @Test
-			    public void uploadDirs() throws Exception{
-			        String[] batchLocalFileFullPaths = { "E:\\test", "E:\\1.jpg" };
-			        fileTransfer.upload(remoteDirectory, batchLocalFileFullPaths);
-			
-			        String singleLocalFileFullPath = "E:\\config.jsp";
-			        fileTransfer.upload(remoteDirectory, singleLocalFileFullPath);
-			    }
-		
-		```
- 
-	**3.2	下载**  
-	*   单个文件下载 
-	*   整个文件夹下载 
-	*   多个不定路径文件下载 
-	*   多个不定路径文件夹下载 
-	
-		```JAVA
-		
-		    /**
-		     * 下载单个文件
-		     */
-		    @Override
-		    @Test
-		    public void downloadFile() throws Exception{
-		        String remotePath = "/webstore/InlineSales_Test/nikestore_china_cancel20130103.csv";
-		        String localAbsoluteDirectoryPath = "E:\\test\\1";
-		        fileTransfer.download(remotePath, localAbsoluteDirectoryPath);
-		    }
-		
-		    /**
-		     * 下载整个目录
-		     */
-		    @Override
-		    @Test
-		    public void downloadDir() throws Exception{
-		        String remotePath = "/webstore/InlineSales_Test/2011-07-05";
-		        String localAbsoluteDirectoryPath = "E:\\test\\1";
-		        fileTransfer.download(remotePath, localAbsoluteDirectoryPath);
-		    }
-		
-		```
- 
-	**3.3	删除(注:不支持删除  / 根路径)** 
-	*   单个文件删除 
-	*   整个文件夹删除 
-	*   多个不定路径文件删除 
-	*   多个不定路径文件夹删除 
-	
-	```JAVA
-	
-	    /**
-	     * 删除单个文件
-	     */
-	    @Override
-	    @Test
-	    public void delete() throws Exception{
-	        String remoteAbsolutePath = "/webstore/InlineSales_Test/2011-07-05/1.jpg";
-	        fileTransfer.delete(remoteAbsolutePath);
-	    }
-	
-	    /**
-	     * 删除整个目录
-	     */
-	    @Override
-	    @Test
-	    public void deleteDir() throws Exception{
-	        String remoteAbsolutePath = "/webstore/InlineSales_Test/2011-07-05/test";
-	        fileTransfer.delete(remoteAbsolutePath);
-	    }
-	
-	```
-	
-4.	快速切换 ftp和sftp模式
+   2.完备详细的log输出
+
+   ![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/log.png) 
+
+
+1. 支持常用功能,API简单易懂
+
+   **3.1 	上传** 
+   *      单个文件上传 
+   *      整个文件夹上传 
+   *      多个不定路径文件上传 
+   *      多个不定路径文件夹上传 
+
+          ```JAVA
+
+          	   /**
+          * 传送单个文件.
+          	     */
+          	    @Override
+          	    @Test
+          	    public void upload() throws Exception{
+          	        String singleLocalFileFullPath = "E:\\1.txt";
+          	        fileTransfer.upload(remoteDirectory, singleLocalFileFullPath);
+          	    }
+          	
+          	    /**
+          	     * 传送文件夹.
+          	     */
+          	    @Override
+          	    @Test
+          	    public void uploadDir() throws Exception{
+          	        String singleLocalFileFullPath = "F:\\2013-12-04-1938";
+          	        fileTransfer.upload(remoteDirectory, singleLocalFileFullPath);
+          	    }
+          	
+          	    /**
+          	     * 批量传文件.
+          	     */
+          	    @Override
+          	    @Test
+          	    public void uploadDirs() throws Exception{
+          	        String[] batchLocalFileFullPaths = { "E:\\test", "E:\\1.jpg" };
+          	        fileTransfer.upload(remoteDirectory, batchLocalFileFullPaths);
+          	
+          	        String singleLocalFileFullPath = "E:\\config.jsp";
+          	        fileTransfer.upload(remoteDirectory, singleLocalFileFullPath);
+          	    }
+
+          ```
+
+          **3.2下载**  
+   *      单个文件下载 
+   *      整个文件夹下载 
+   *      多个不定路径文件下载 
+   *      多个不定路径文件夹下载 
+
+          ```JAVA
+
+              /**
+          * 下载单个文件
+               */
+              @Override
+              @Test
+              public void downloadFile() throws Exception{
+                  String remotePath = "/webstore/InlineSales_Test/nikestore_china_cancel20130103.csv";
+                  String localAbsoluteDirectoryPath = "E:\\test\\1";
+                  fileTransfer.download(remotePath, localAbsoluteDirectoryPath);
+              }
+
+              /**
+               * 下载整个目录
+               */
+              @Override
+              @Test
+              public void downloadDir() throws Exception{
+                  String remotePath = "/webstore/InlineSales_Test/2011-07-05";
+                  String localAbsoluteDirectoryPath = "E:\\test\\1";
+                  fileTransfer.download(remotePath, localAbsoluteDirectoryPath);
+              }
+
+          ```
+
+          **3.3删除(注:不支持删除  / 根路径)** 
+   *      单个文件删除 
+   *      整个文件夹删除 
+   *      多个不定路径文件删除 
+   *      多个不定路径文件夹删除 
+
+   ```JAVA
+
+       /**
+        * 删除单个文件
+        */
+       @Override
+       @Test
+       public void delete() throws Exception{
+           String remoteAbsolutePath = "/webstore/InlineSales_Test/2011-07-05/1.jpg";
+           fileTransfer.delete(remoteAbsolutePath);
+       }
+
+       /**
+        * 删除整个目录
+        */
+       @Override
+       @Test
+       public void deleteDir() throws Exception{
+           String remoteAbsolutePath = "/webstore/InlineSales_Test/2011-07-05/test";
+           fileTransfer.delete(remoteAbsolutePath);
+       }
+
+   ```
+
+   4.快速切换 ftp和sftp模式
 
 
 
@@ -183,9 +187,9 @@ feilong-net-filetransfer jar 你可以在这里 https://github.com/venusdrogon/f
 # SFTP 篇 
 
 ## 1.step1.首先我们准备参数配置文件
-			
+
 **fileTransfer-sftp.properties**    (用于sftp)
-		
+​		
 ```JAVA	
 
 	fileTransfer.sftp.hostName=*******
@@ -206,7 +210,7 @@ feilong-net-filetransfer jar 你可以在这里 https://github.com/venusdrogon/f
 	StrictHostKeyChecking=no
 ```
 
-		
+
 ## 2.step2, 我们准备spring-fileTransfer.xml
 
 注意:需要自行处理文件分`不同环境`的问题
@@ -233,19 +237,19 @@ feilong-net-filetransfer jar 你可以在这里 https://github.com/venusdrogon/f
 			</bean>
 		</property>
 	</bean>
-```		  
-		
+```
+
 ## 3.step3.需要使用文件传输的manager类上注入bean
-		
+
 使用 `@Qualifier`来精确指定bean
-		
+​		
 ```JAVA
 
 	@Autowired
 	@Qualifier("sftpFileTransfer") 
 	private FileTransfer        fileTransfer;
 ```
-		
+
 ## 4.step4 这样就可以调用方法了
 
 ```JAVA
@@ -270,9 +274,9 @@ feilong-net-filetransfer jar 你可以在这里 https://github.com/venusdrogon/f
 `FTP(File Transfer Protocol, FTP)`是TCP/IP网络上两台计算机传送文件的协议,FTP是在TCP/IP网络和INTERNET上最早使用的协议之一,它属于网络协议组的应用层.
 
 ## 1.step1.首先我们准备参数配置文件
-			
+
 **fileTransfer-ftp.properties**  (用于ftp)
-			
+​			
 ```JAVA		
 	
 	fileTransfer.ftp.hostName=********
@@ -284,7 +288,7 @@ feilong-net-filetransfer jar 你可以在这里 https://github.com/venusdrogon/f
 	fileTransfer.ftp.FTPClient.defaultPort=21
 	fileTransfer.ftp.FTPClient.dataTimeout=120000
 ```
-		
+
 ## 2.step2, 我们准备spring-fileTransfer.xml
 
 注意:需要自行处理文件分`不同环境`的问题
@@ -315,19 +319,19 @@ feilong-net-filetransfer jar 你可以在这里 https://github.com/venusdrogon/f
 		</property>
 	</bean>
 		 
-```		  
-		
+```
+
 ## 3.step3.需要使用文件传输的manager类上注入bean
-		
+
 使用 `@Qualifier`来精确指定bean
-		
+​		
 ```JAVA
 
 	@Autowired
 	@Qualifier("ftpFileTransfer")
 	private FileTransfer        fileTransfer;
 ```
-		
+
 ## 4.step4 这样就可以调用方法了
 
 ```JAVA
@@ -465,7 +469,7 @@ feilong-net-filetransfer jar 你可以在这里 https://github.com/venusdrogon/f
 # :memo: 说明
 
 1. 基于`Apache2` 协议,您可以下载代码用于闭源项目,但每个修改的过的文件必须放置版权说明;
-1. 基于`maven3.3`构建;
+2. 基于`maven3.3`构建;
 
 # :panda_face: About
 
