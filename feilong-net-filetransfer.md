@@ -145,7 +145,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 
 # :dragon: Maven使用配置
 
-feilong-net-filetransfer jar 你可以在这里 https://github.com/venusdrogon/feilong-platform/tree/repository/com/feilong/platform/tools/feilong-net-filetransfer 浏览 
+feilong-net-filetransfer jar你可以在 [仓库](https://github.com/venusdrogon/feilong-platform/tree/repository/com/feilong/platform/tools/feilong-net-filetransfer "仓库") 浏览 
 
 在maven `pom.xml` 中,您可以通过以下方式来配置:
 
