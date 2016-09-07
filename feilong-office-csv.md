@@ -3,7 +3,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 [![License](http://img.shields.io/:license-apache-blue.svg)](http://www.apache.org/licenses/LICENSE-2.0.html)
 ![build](https://img.shields.io/jenkins/s/https/jenkins.qa.ubuntu.com/precise-desktop-amd64_default.svg "build") 
 ![JDK 1.7](https://img.shields.io/badge/JDK-1.7-green.svg "JDK 1.7")
-[![jar size 12K](https://img.shields.io/badge/size-12K-green.svg "size 12K")](https://github.com/venusdrogon/feilong-platform/tree/repository/com/feilong/platform/feilong-core/1.8.7)
+[![jar size 12K](https://img.shields.io/badge/size-12K-green.svg "size 12K")](https://github.com/venusdrogon/feilong-platform/tree/repository/com/feilong/platform/feilong-core/1.8.8)
 
 #Welcome to feilong-office-csv
 
@@ -25,7 +25,7 @@ feilong-office-csv jar你可以在 [仓库](https://github.com/venusdrogon/feilo
 	
 		....
 		<properties>
-			<version.feilong-platform>1.8.7</version.feilong-platform>
+			<version.feilong-platform>1.8.8</version.feilong-platform>
 			....
 		</properties>
 		

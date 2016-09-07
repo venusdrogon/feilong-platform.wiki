@@ -3,7 +3,7 @@ Reduce development, Release ideas (减少开发,释放思想)
 [![License](http://img.shields.io/:license-apache-blue.svg)](http://www.apache.org/licenses/LICENSE-2.0.html)
 ![build](https://img.shields.io/jenkins/s/https/jenkins.qa.ubuntu.com/precise-desktop-amd64_default.svg "build") 
 ![JDK 1.7](https://img.shields.io/badge/JDK-1.7-green.svg "JDK 1.7")
-[![jar size 19K](https://img.shields.io/badge/size-19K-green.svg "size 19K")](https://github.com/venusdrogon/feilong-platform/tree/repository/com/feilong/platform/feilong-core/1.8.7)
+[![jar size 19K](https://img.shields.io/badge/size-19K-green.svg "size 19K")](https://github.com/venusdrogon/feilong-platform/tree/repository/com/feilong/platform/feilong-core/1.8.8)
 
 #Welcome to feilong-net-filetransfer
 
@@ -156,7 +156,7 @@ feilong-net-filetransfer jar你可以在 [仓库](https://github.com/venusdrogon
 	
 		....
 		<properties>
-			<version.feilong-platform>1.8.7</version.feilong-platform>
+			<version.feilong-platform>1.8.8</version.feilong-platform>
 			....
 		</properties>
 		
