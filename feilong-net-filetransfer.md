@@ -156,7 +156,7 @@ feilong-net-filetransfer jar你可以在 [仓库](https://github.com/venusdrogon
 	
 		....
 		<properties>
-			<version.feilong-platform>1.9.0</version.feilong-platform>
+			<version.feilong-platform>1.9.1</version.feilong-platform>
 			....
 		</properties>
 		
