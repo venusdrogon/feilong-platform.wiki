@@ -17,19 +17,17 @@ Welcome to feilong-net-filetransfer
 
 市面上流传的工具类,**有以下缺点:**
 
-1.  比较分散孤立(即 独立封装ftp (commons-net) 独立封装sftp (jsch) 两者没有任何关系)
+1.  比较分散孤立(通常如果我们要使用ftp功能会选择commons-net,使用sftp功能会选择jsch,但是会写两套代码,两者之间没有任何关系)
 1.  参数硬编码在java 类里面
 
 这些缺点,不利于做ftp 和sftp 的快速切换(品牌某天说我们现在不用ftp了,使用sftp,我们不得不大量的修改代码),以及修改参数配置
 
-而 `feilong-net-filetransfer` 可以做到快速切换这一点,而且只需要简单的配置,简单的调用API,可以大幅度减少开发工作量就可以完成工作
+而 `feilong-net-filetransfer` 可以做到快速切换这一点,只需要简单的配置,简单的调用API,可以大幅度减少开发工作量就可以完成工作
 
-# 2.飞龙文件传输特点:
+# 2.`feilong-net-filetransfer` 特点:
 
 1. 支持快速切换 ftp和sftp模式
-
 1. 支持`Spring DI` 配置参数
-
 1. 有完备详细的log输出
 
 	![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/log.png) 
@@ -37,22 +35,22 @@ Welcome to feilong-net-filetransfer
 1. 支持常用功能,API简单易懂
 
 	1. 上传 
-		1. 单个文件上传 
-		1. 整个文件夹上传 
-		1. 多个不定路径文件上传 
-		1. 多个不定路径文件夹上传 
+		1. `单个文件`上传 
+		1. `整个文件夹`上传 
+		1. `多个不定路径文件`上传 
+		1. `多个不定路径文件夹`上传 
 	
 	1. 下载
-		1. 单个文件下载 
-		1. 整个文件夹下载 
-		1. 多个不定路径文件下载 
-		1. 多个不定路径文件夹下载 
+		1. `单个文件`下载 
+		1. `整个文件夹`下载 
+		1. `多个不定路径文件`下载 
+		1. `多个不定路径文件夹`下载 
 	
 	1. 删除(注:不支持删除 / 根路径)
-		1. 单个文件删除 
-		1. 整个文件夹删除 
-		1. 多个不定路径文件删除 
-		1. 多个不定路径文件夹删除 
+		1. `单个文件`删除 
+		1. `整个文件夹`删除 
+		1. `多个不定路径文件`删除 
+		1. `多个不定路径文件夹`删除 
 
 
 # 3.:dragon: Maven使用配置
@@ -98,9 +96,9 @@ Welcome to feilong-net-filetransfer
 
 > sftp是`Secure File Transfer Protocol`的缩写，安全文件传送协议。可以为传输文件提供一种安全的加密方法
 
-如果你要使用 sftp传输,那么我们需要进行以下 4 步即可
+如果你要使用 `sftp` 传输,那么我们需要进行以下 4 步即可
 
-## 4.1 step1.首先我们准备参数配置文件
+## 4.1 step1.首先我们准备2个参数配置文件
 
 **fileTransfer-sftp.properties**    (用于sftp)
 ​		
@@ -125,7 +123,7 @@ Welcome to feilong-net-filetransfer
 ```
 
 
-## 4.2 step2, 我们准备spring-fileTransfer.xml
+## 4.2 step2, 准备spring-fileTransfer.xml
 
 注意:需要自行处理文件分`不同环境`的问题
 
@@ -136,7 +134,7 @@ Welcome to feilong-net-filetransfer
 	<util:properties id="p_sftp-sshConfig" location="classpath:config/fileTransfer-sftp-sshConfig.properties"></util:properties>
 	 
 	<!-- sftp -->
-	<bean id="sftpFileTransfer" class="com.feilong.tools.net.filetransfer.sftp.SFTPFileTransfer">
+	<bean id="sftpFileTransfer" class="com.feilong.tools.net.filetransfer.sftp.SFTPFileTransfer" scope="prototype">
 		<property name="sftpFileTransferConfig">
 			<bean class="com.feilong.tools.net.filetransfer.sftp.SFTPFileTransferConfig">
 				<property name="hostName" value="#{p_sftp['fileTransfer.sftp.hostName']}" />
@@ -153,9 +151,9 @@ Welcome to feilong-net-filetransfer
 	</bean>
 ```
 
-## 4.3 step3.需要使用文件传输的manager类上注入bean
+## 4.3 step3.代码中引用配置的bean
 
-使用 `@Qualifier`来精确指定bean
+可以使用 `@Qualifier`来精确指定bean
 ​		
 ```JAVA
 
@@ -164,7 +162,7 @@ Welcome to feilong-net-filetransfer
 	private FileTransfer        fileTransfer;
 ```
 
-## 4.4 step4 这样就可以调用方法了
+## 4.4 step4 调用API
 
 ```JAVA
 
@@ -179,11 +177,11 @@ Welcome to feilong-net-filetransfer
 
 # 5. 配置之 FTP 篇 
 
-> `FTP(File Transfer Protocol, FTP)` 是TCP/IP网络上两台计算机传送文件的协议,FTP是在TCP/IP网络和INTERNET上最早使用的协议之一,它属于网络协议组的应用层.
+> `FTP(File Transfer Protocol, FTP)` 是 `TCP/IP` 网络上两台计算机传送文件的协议,FTP是在TCP/IP网络和INTERNET上最早使用的协议之一,它属于网络协议组的应用层.
 
 如果你要使用 ftp 传输,那么我们需要进行以下 4 步即可
 
-## 5.1 step1.首先我们准备参数配置文件
+### 5.1 step1.首先准备1个参数配置文件
 
 **fileTransfer-ftp.properties**  (用于ftp)
 ​			
@@ -199,16 +197,16 @@ Welcome to feilong-net-filetransfer
 	fileTransfer.ftp.FTPClient.dataTimeout=120000
 ```
 
-## 5.2 step2, 我们准备spring-fileTransfer.xml
+### 5.2 step2, 准备spring-fileTransfer.xml
 
-注意:需要自行处理文件分`不同环境`的问题
+**注意:**需要自行处理文件分`不同环境`的问题
 
 ```XML
 		
 	<util:properties id="p_ftp" location="classpath:config/fileTransfer-ftp.properties"></util:properties>
 	 
 	<!-- ftp -->
-	<bean id="ftpFileTransfer" class="com.feilong.tools.net.filetransfer.ftp.FTPFileTransfer">
+	<bean id="ftpFileTransfer" class="com.feilong.tools.net.filetransfer.ftp.FTPFileTransfer" scope="prototype">
 		<property name="ftpFileTransferConfig">
 			<bean class="com.feilong.tools.net.filetransfer.ftp.FTPFileTransferConfig">
 				<property name="hostName" value="#{p_ftp['ftpFileTransfer.ftp.hostName']}" />
@@ -231,7 +229,7 @@ Welcome to feilong-net-filetransfer
 		 
 ```
 
-## 5.3 step3.需要使用文件传输的manager类上注入bean
+### 5.3 step3.代码中引用配置的bean
 
 使用 `@Qualifier`来精确指定bean
 ​		
@@ -242,7 +240,7 @@ Welcome to feilong-net-filetransfer
 	private FileTransfer        fileTransfer;
 ```
 
-## 5.4 step4 这样就可以调用方法了
+### 5.4 step4 调用API
 
 ```JAVA
 
@@ -261,50 +259,74 @@ Welcome to feilong-net-filetransfer
 	}
 
 ```
+# 6 切换 ftp和sftp
 
 以后如果需要 ftp 切换到 sftp,仅需要更换 `@Qualifier` 值以及`目录参数` 就可以了 
 
-# 6 about FileTransfer api
+# 7 多线程或则多个job
+
+多线程或者多job同时跑的情况
+
+spring xml 配置一定要加上 scope="prototype"
+
+具体参见 https://github.com/venusdrogon/feilong-platform/issues/22
+
+# 8 about FileTransfer api
 
 该接口,提供四个方法
 
-![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/FileTransfer.png) 
+![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/FileTransfer20161012.png) 
 
 具体可以参见 类的 javadoc
 
 ```JAVA
 
+    //-----------------------------下载-----------------------------------------------------
+
     /**
      * 打开一次链接,将一批远程文件/文件夹 (<code>remotePaths</code>)循环下载到本地目录 <code>localAbsoluteDirectoryPath</code>.
-     * 
-     * <pre class="code">
-     * 
-     * String[] remotePaths = {
-     *                                         "/webstore/InlineSales_Test/nikestore_china_cancel20130103.csv",
-     *                                         "/webstore/InlineSales_Test/test" };
-     * 
-     * String localAbsoluteDirectoryPath = "E:\\test\\1";
-     * </pre>
      * 
      * <h3>说明:</h3>
      * <blockquote>
      * <ol>
-     * <li>如果 localAbsoluteDirectoryPath 不存在, 会级联创建</li>
-     * <li>如果 remotePath 是个文件(file), 会将此文件 直接下载到 localAbsoluteDirectoryPath 目录下面</li>
-     * <li>如果 remotePath 是个文件夹(Directory), 首先 会先在 localAbsoluteDirectoryPath 下面创建同名文件夹,并<b>递归下载</b>文件(相当于整个文件夹下载下来)</li>
+     * <li>如果 <code>localAbsoluteDirectoryPath</code>本地目录地址不存在,会自动<b>级联创建</b></li>
+     * <li>如果 <code>remotePaths</code>里面有文件是个文件(file),会将此文件直接下载到 <code>localAbsoluteDirectoryPath</code> 目录下面</li>
+     * <li>
+     * 如果 <code>remotePaths</code>里面有文件是个文件夹(Directory),会先在 <b>localAbsoluteDirectoryPath</b> 下面创建同名文件夹,再<b>递归下载</b>文件(相当于整个文件夹下载下来)
+     * </li>
+     * <li>如果 <code>localAbsoluteDirectoryPath</code> 目录下面已经存在和<code>remotePaths</code>里面同名的文件,那么会<b>下载覆盖</b></li>
      * </ol>
      * </blockquote>
-     *
+     * 
+     * <h3>示例:</h3>
+     * 
+     * <blockquote>
+     * 
+     * <pre class="code">
+     * String[] remotePaths = {
+     *                          "/upload/Inbound/InventoryAdjustments/Archive/2016-07-15_11-58-58.389-INVENTORY_ADJUSTMENTS_3PL_BAOZUN_20160715-154626-073.XML",
+     *                          "/upload/Inbound/InventoryAdjustments/Archive/2016-07-22_10-46-00.318-INVENTORY_ADJUSTMENTS_3PL_BAOZUN_20160722-144626-073.XML" };
+     * String localAbsoluteDirectoryPath = "E:\\test\\1";
+     * fileTransfer.download(localAbsoluteDirectoryPath, remotePaths);
+     * </pre>
+     * 
+     * </blockquote>
+     * 
      * @param localAbsoluteDirectoryPath
-     *            本地绝对的目录,如果不存在,支持级联创建 <br>
-     *            不能为 null或者empty,否则 {@link IllegalArgumentException}
+     *            本地绝对的目录<br>
+     *            如果不存在,支持级联创建 <br>
+     *            如果 <code>localAbsoluteDirectoryPath</code> 是null,抛出 {@link NullPointerException}<br>
+     *            如果 <code>localAbsoluteDirectoryPath</code> 是blank,抛出 {@link IllegalArgumentException}<br>
      * @param remotePaths
-     *            一批 远程文件远程路径 可以是文件 也可以文件夹 <br>
-     *            不能为 null或者empty,否则 {@link IllegalArgumentException}<br>
+     *            一批远程文件远程路径,<br>
+     *            可以是文件,也可以文件夹 <br>
+     *            如果 <code>remotePaths</code> 是null,抛出 {@link NullPointerException}<br>
+     *            如果 <code>remotePaths</code> 是empty,抛出 {@link IllegalArgumentException}<br>
      *            任意一个值 null或者empty, {@link IllegalArgumentException}
      */
     void download(String localAbsoluteDirectoryPath,String...remotePaths);
 
+    //-----------------------------上传-----------------------------------------------------
     /**
      * 支持将多个不定路径文件 <code>batchLocalFileFullPaths</code> 上传到远程文件夹 <code>remoteDirectory</code>.
      * 
@@ -320,7 +342,7 @@ Welcome to feilong-net-filetransfer
      * <ol>
      * <li>如果 localFileFullPath 是个文件(file), 会将此文件直接上传到 remoteDirectory 目录下面</li>
      * <li>如果 localFileFullPath 是个文件夹(Directory), 首先会先在 remoteDirectory 下面创建同名文件夹,并<b>递归上传</b>文件(相当于整个文件夹上传)</li>
-     * <li>新的文件的名称和你上传文件的名称一样的,也就是,你传的什么名称文件/文件夹 到服务器就是什么名称文件/文件夹</li>
+     * <li>新的文件的名称和你上传文件的名称一样的,也就是,你传的什么名称文件/文件夹到服务器就是什么名称文件/文件夹</li>
      * </ol>
      * </blockquote>
      *
@@ -337,6 +359,7 @@ Welcome to feilong-net-filetransfer
      */
     boolean upload(String remoteDirectory,String...batchLocalFileFullPaths);
 
+    //-----------------------------删除-----------------------------------------------------
     /**
      * 删除远程的一组文件 <code>remoteAbsolutePaths</code>.
      * 
@@ -351,7 +374,7 @@ Welcome to feilong-net-filetransfer
      * <li>不管是windows还是linux、unix,都不能在同一目录结构下创建同名的文件夹和文件</li>
      * <li>如果 remoteAbsolutePath 是个文件(file), 会将此文件直接删除</li>
      * <li>如果 remoteAbsolutePath 是个文件夹(Directory),首先<b>递归删除</b>该文件夹下面 所有的文件/文件夹再删除此文件夹</li>
-     * <li>unsupported delete '/'remotePath (危险)</li>
+     * <li>不支持删除 '/'根目录 (危险)</li>
      * </ol>
      * </blockquote>
      * 
@@ -366,6 +389,7 @@ Welcome to feilong-net-filetransfer
      */
     boolean delete(String...remoteAbsolutePaths);
 
+    //----------------------------读取-----------------------------------------------------
     /**
      * 获得某特定文件夹下面指定文件名相关信息.
      *
@@ -375,28 +399,27 @@ Welcome to feilong-net-filetransfer
      *            文件名称组
      * @return 如果fileNames 有文件不在 remotePath 路径下面, 则返回的map中这条数据的value 是null
      */
-    Map<String, FileInfoEntity> getFileEntityMap(String remotePath,String[] fileNames);
+    Map<String, FileInfoEntity> getFileEntityMap(String remotePath,String...fileNames);
 
 ```
 
-# 7. class-diagram
+# 9. class-diagram
 
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/class-diagram.png) 
-
-
-# 8. :memo: 说明
-
-1. 基于`Apache2` 协议,您可以下载代码用于闭源项目,但每个修改的过的文件必须放置版权说明;
-2. 基于`maven3.3`构建;
-
-# 9. :panda_face: About
-
-如果您对 `feilong-net-filetransfer` 有任何建议和批评,可以使用下面的联系方式：
-
-* iteye博客:http://feitianbenyue.iteye.com/
-
 
 # 10. 参考
 
 * http://baike.baidu.com/view/65352.htm
 * http://baike.baidu.com/item/ftp/13839
+* https://github.com/venusdrogon/feilong-platform/issues/22
+
+# 11. :memo: 说明
+
+1. 基于`Apache2` 协议,您可以下载代码用于闭源项目,但每个修改的过的文件必须放置版权说明;
+2. 基于`maven3.3`构建;
+
+# 12. :panda_face: About
+
+如果您对 `feilong-net-filetransfer` 有任何建议和批评,可以使用下面的联系方式：
+
+* iteye博客:http://feitianbenyue.iteye.com/
