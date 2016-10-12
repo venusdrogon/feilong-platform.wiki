@@ -261,7 +261,7 @@ Welcome to feilong-net-filetransfer
 
 以后如果需要 `ftp` 切换到 `sftp`,仅需要更换 `@Qualifier` 值以及`目录参数` 就可以了 
 
-# 7 多线程或则多个job
+# 7 多线程或者多个job
 
 多线程或者多job同时跑的情况
 
