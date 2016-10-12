@@ -52,7 +52,6 @@ Welcome to feilong-net-filetransfer
 		1. `多个不定路径文件`删除 
 		1. `多个不定路径文件夹`删除 
 
-
 # 3.:dragon: Maven使用配置
 
 `feilong-net-filetransfer` jar你可以在 [仓库](https://github.com/venusdrogon/feilong-platform/tree/repository/com/feilong/platform/tools/feilong-net-filetransfer "仓库") 浏览 
@@ -91,14 +90,13 @@ Welcome to feilong-net-filetransfer
 	</project>
 ```
 
-
 # 4.配置之 SFTP 篇 
 
 > sftp是`Secure File Transfer Protocol`的缩写，安全文件传送协议。可以为传输文件提供一种安全的加密方法
 
 如果你要使用 `sftp` 传输,那么我们需要进行以下 4 步即可
 
-## 4.1 step1.首先我们准备2个参数配置文件
+### 4.1 step1.首先我们准备2个参数配置文件
 
 **fileTransfer-sftp.properties**    (用于sftp)
 ​		
@@ -123,7 +121,7 @@ Welcome to feilong-net-filetransfer
 ```
 
 
-## 4.2 step2, 准备spring-fileTransfer.xml
+### 4.2 step2, 准备spring-fileTransfer.xml
 
 注意:需要自行处理文件分`不同环境`的问题
 
@@ -151,7 +149,7 @@ Welcome to feilong-net-filetransfer
 	</bean>
 ```
 
-## 4.3 step3.代码中引用配置的bean
+### 4.3 step3.代码中引用配置的bean
 
 可以使用 `@Qualifier`来精确指定bean
 ​		
@@ -162,7 +160,7 @@ Welcome to feilong-net-filetransfer
 	private FileTransfer        fileTransfer;
 ```
 
-## 4.4 step4 调用API
+### 4.4 step4 调用API
 
 ```JAVA
 
@@ -261,13 +259,13 @@ Welcome to feilong-net-filetransfer
 ```
 # 6 切换 ftp和sftp
 
-以后如果需要 ftp 切换到 sftp,仅需要更换 `@Qualifier` 值以及`目录参数` 就可以了 
+以后如果需要 `ftp` 切换到 `sftp`,仅需要更换 `@Qualifier` 值以及`目录参数` 就可以了 
 
 # 7 多线程或则多个job
 
 多线程或者多job同时跑的情况
 
-spring xml 配置一定要加上 scope="prototype"
+spring xml 配置一定要加上 `scope="prototype"`
 
 具体参见 https://github.com/venusdrogon/feilong-platform/issues/22
 
