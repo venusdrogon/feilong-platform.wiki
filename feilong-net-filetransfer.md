@@ -90,7 +90,7 @@ Welcome to feilong-net-filetransfer
 	</project>
 ```
 
-# 4.配置之 SFTP 篇 
+# 4.`SFTP` 使用篇 
 
 > sftp是`Secure File Transfer Protocol`的缩写，安全文件传送协议。可以为传输文件提供一种安全的加密方法
 
@@ -173,7 +173,7 @@ Welcome to feilong-net-filetransfer
 
 ```
 
-# 5. 配置之 FTP 篇 
+# 5. `FTP` 使用篇 
 
 > `FTP(File Transfer Protocol, FTP)` 是 `TCP/IP` 网络上两台计算机传送文件的协议,FTP是在TCP/IP网络和INTERNET上最早使用的协议之一,它属于网络协议组的应用层.
 
