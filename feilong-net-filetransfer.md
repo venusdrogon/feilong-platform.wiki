@@ -96,7 +96,7 @@ Welcome to feilong-net-filetransfer
 
 如果你要使用 `sftp` 传输,那么我们需要进行以下 `4 步`即可
 
-### 4.1 step1.首先我们准备`2个`参数配置文件
+### 4.1 step1.准备`2个`参数配置文件
 
 **fileTransfer-sftp.properties**    (用于sftp)
 ​		
@@ -179,7 +179,7 @@ Welcome to feilong-net-filetransfer
 
 如果你要使用 ftp 传输,那么我们需要进行以下 `4 步`即可
 
-### 5.1 step1.首先准备`1个`参数配置文件
+### 5.1 step1.准备`1个`参数配置文件
 
 **fileTransfer-ftp.properties**  (用于ftp)
 ​			
