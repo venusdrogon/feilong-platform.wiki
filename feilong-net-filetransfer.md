@@ -413,8 +413,7 @@ spring xml 配置一定要加上 `scope="prototype"`
 
 # 11. :memo: 说明
 
-1. 基于`Apache2` 协议,您可以下载代码用于闭源项目,但每个修改的过的文件必须放置版权说明;
-2. 基于`maven3.3`构建;
+1. 基于 [Apache2](https://www.apache.org/licenses/LICENSE-2.0) 协议,您可以下载代码用于闭源项目,但每个修改的过的文件必须放置版权说明;
 
 # 12. :panda_face: About
 
