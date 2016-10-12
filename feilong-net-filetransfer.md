@@ -17,12 +17,12 @@ Welcome to feilong-net-filetransfer
 
 市面上流传的工具类,**有以下缺点:**
 
-1.  比较分散孤立(通常如果我们要使用ftp功能会选择commons-net,使用sftp功能会选择jsch,但是会写两套代码,两者之间没有任何关系)
+1.  比较分散孤立(通常如果我们要使用ftp功能会选择`commons-net`,使用sftp功能会选择`jsch`,但是会写两套代码,两者之间没有任何关系)
 1.  参数硬编码在java 类里面
 
-这些缺点,不利于做ftp 和sftp 的快速切换(品牌某天说我们现在不用ftp了,使用sftp,我们不得不大量的修改代码),以及修改参数配置
+这些缺点,不利于做 `ftp` 和 `sftp` 的快速切换(品牌某天说我们现在不用ftp了,使用sftp,我们不得不大量的修改代码),以及修改参数配置
 
-而 `feilong-net-filetransfer` 可以做到快速切换这一点,只需要简单的配置,简单的调用API,可以大幅度减少开发工作量就可以完成工作
+而 `feilong-net-filetransfer` 可以做到快速切换这一点,只需要`简单的配置`,`简单的调用API`,可以大幅度减少开发工作量就可以完成工作
 
 # 2.`feilong-net-filetransfer` 特点:
 
@@ -34,19 +34,19 @@ Welcome to feilong-net-filetransfer
 
 1. 支持常用功能,API简单易懂
 
-	1. 上传 
+	1. **上传** 
 		1. `单个文件`上传 
 		1. `整个文件夹`上传 
 		1. `多个不定路径文件`上传 
 		1. `多个不定路径文件夹`上传 
 	
-	1. 下载
+	1. **下载**
 		1. `单个文件`下载 
 		1. `整个文件夹`下载 
 		1. `多个不定路径文件`下载 
 		1. `多个不定路径文件夹`下载 
 	
-	1. 删除(注:不支持删除 / 根路径)
+	1. **删除**(注:不支持删除 / 根路径)
 		1. `单个文件`删除 
 		1. `整个文件夹`删除 
 		1. `多个不定路径文件`删除 
@@ -94,9 +94,9 @@ Welcome to feilong-net-filetransfer
 
 > sftp是`Secure File Transfer Protocol`的缩写，安全文件传送协议。可以为传输文件提供一种安全的加密方法
 
-如果你要使用 `sftp` 传输,那么我们需要进行以下 4 步即可
+如果你要使用 `sftp` 传输,那么我们需要进行以下 `4 步`即可
 
-### 4.1 step1.首先我们准备2个参数配置文件
+### 4.1 step1.首先我们准备`2个`参数配置文件
 
 **fileTransfer-sftp.properties**    (用于sftp)
 ​		
@@ -177,9 +177,9 @@ Welcome to feilong-net-filetransfer
 
 > `FTP(File Transfer Protocol, FTP)` 是 `TCP/IP` 网络上两台计算机传送文件的协议,FTP是在TCP/IP网络和INTERNET上最早使用的协议之一,它属于网络协议组的应用层.
 
-如果你要使用 ftp 传输,那么我们需要进行以下 4 步即可
+如果你要使用 ftp 传输,那么我们需要进行以下 `4 步`即可
 
-### 5.1 step1.首先准备1个参数配置文件
+### 5.1 step1.首先准备`1个`参数配置文件
 
 **fileTransfer-ftp.properties**  (用于ftp)
 ​			
