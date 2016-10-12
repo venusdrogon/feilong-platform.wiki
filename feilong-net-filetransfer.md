@@ -269,7 +269,7 @@ spring xml 配置一定要加上 `scope="prototype"`
 
 具体参见 https://github.com/venusdrogon/feilong-platform/issues/22
 
-# 8 about FileTransfer api
+# 8 关于 FileTransfer api
 
 该接口,提供四个方法
 
@@ -401,7 +401,7 @@ spring xml 配置一定要加上 `scope="prototype"`
 
 ```
 
-# 9. class-diagram
+# 9. UML类图(class-diagram)
 
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/filetransfer/class-diagram.png) 
 
