@@ -1,5 +1,4 @@
 [![License](http://img.shields.io/:license-apache-blue.svg)](http://www.apache.org/licenses/LICENSE-2.0.html)
-![build](https://img.shields.io/jenkins/s/https/jenkins.qa.ubuntu.com/precise-desktop-amd64_default.svg "build") 
 ![JDK 1.7](https://img.shields.io/badge/JDK-1.7-green.svg "JDK 1.7")
 [![jar size 12K](https://img.shields.io/badge/size-12K-green.svg "size 12K")](https://github.com/venusdrogon/feilong-platform/tree/repository/com/feilong/platform/office/feilong-office-csv/1.9.5)
 
