@@ -5,7 +5,7 @@ Welcome to feilong-net-filetransfer
 
 [![License](http://img.shields.io/:license-apache-blue.svg)](http://www.apache.org/licenses/LICENSE-2.0.html)
 ![JDK 1.7](https://img.shields.io/badge/JDK-1.7-green.svg "JDK 1.7")
-[![jar size 19K](https://img.shields.io/badge/size-19K-green.svg "size 19K")](https://github.com/venusdrogon/feilong-platform/tree/repository/com/feilong/platform/tools/feilong-net-filetransfer/1.9.6)
+[![jar size 19K](https://img.shields.io/badge/size-19K-green.svg "size 19K")](https://github.com/venusdrogon/feilong-platform/tree/repository/com/feilong/platform/tools/feilong-net-filetransfer/1.10.0)
 
 
 # 1.简介:
@@ -63,7 +63,7 @@ Welcome to feilong-net-filetransfer
 	
 		....
 		<properties>
-			<version.feilong-platform>1.9.6</version.feilong-platform>
+			<version.feilong-platform>1.10.0</version.feilong-platform>
 			....
 		</properties>
 		
