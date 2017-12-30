@@ -70,19 +70,21 @@ http请求,是开发中常见的功能,经常会接到需求,
 </project>
 ```
 
-# 4.get 请求
-
-> get
-
-
-
-# 8 关于 HttpClientUtil api
+# 4 关于 HttpClientUtil api
 
 该接口,提供四个方法
 
 ![open](http://venusdrogon.github.io/feilong-platform/mysource/httpclient4/api.png)
 
 具体可以参见 类的 javadoc
+
+
+# 5.get 请求
+
+> get
+
+
+# 7 关于 HttpClientUtil javadoc
 
 ```JAVA
 
