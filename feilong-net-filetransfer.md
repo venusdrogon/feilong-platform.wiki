@@ -63,7 +63,7 @@ Welcome to feilong-net-filetransfer
 
 	....
 	<properties>
-		<version.feilong-platform>1.10.7</version.feilong-platform>
+		<version.feilong-platform>1.11.0</version.feilong-platform>
 		....
 	</properties>
 
@@ -131,9 +131,9 @@ StrictHostKeyChecking=no
 <util:properties id="p_sftp-sshConfig" location="classpath:config/fileTransfer-sftp-sshConfig.properties"></util:properties>
  
 <!-- sftp -->
-<bean id="sftpFileTransfer" class="com.feilong.tools.net.filetransfer.sftp.SFTPFileTransfer" scope="prototype">
+<bean id="sftpFileTransfer" class="com.feilong.net.filetransfer.sftp.SFTPFileTransfer" scope="prototype">
 	<property name="sftpFileTransferConfig">
-		<bean class="com.feilong.tools.net.filetransfer.sftp.SFTPFileTransferConfig">
+		<bean class="com.feilong.net.filetransfer.sftp.SFTPFileTransferConfig">
 			<property name="hostName" value="#{p_sftp['fileTransfer.sftp.hostName']}" />
 			<property name="userName" value="#{p_sftp['fileTransfer.sftp.userName']}" />
 			<property name="password">
@@ -203,9 +203,9 @@ fileTransfer.ftp.FTPClient.dataTimeout=120000
 <util:properties id="p_ftp" location="classpath:config/fileTransfer-ftp.properties"></util:properties>
  
 <!-- ftp -->
-<bean id="ftpFileTransfer" class="com.feilong.tools.net.filetransfer.ftp.FTPFileTransfer" scope="prototype">
+<bean id="ftpFileTransfer" class="com.feilong.net.filetransfer.ftp.FTPFileTransfer" scope="prototype">
 	<property name="ftpFileTransferConfig">
-		<bean class="com.feilong.tools.net.filetransfer.ftp.FTPFileTransferConfig">
+		<bean class="com.feilong.net.filetransfer.ftp.FTPFileTransferConfig">
 			<property name="hostName" value="#{p_ftp['ftpFileTransfer.ftp.hostName']}" />
 			<property name="userName" value="#{p_ftp['ftpFileTransfer.ftp.userName']}" />
 			<property name="password">
