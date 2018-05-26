@@ -44,7 +44,7 @@ http请求,是开发中常见的功能,经常会接到需求,
 
 	....
 	<properties>
-		<version.feilong-platform>1.11.0</version.feilong-platform>
+		<version.feilong-platform>1.11.1</version.feilong-platform>
 		....
 	</properties>
 
