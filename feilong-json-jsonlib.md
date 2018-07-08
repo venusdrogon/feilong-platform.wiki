@@ -63,6 +63,42 @@ json的处理,是开发中常见的功能,经常会接到需求,
 </project>
 ```
 
+
+此外强烈建议你使用 feilong 工具类全家桶(含IO操作,Net操作,Json,XML,自定义标签等等工具类)
+
+
+```XML
+<project>
+
+	....
+	<properties>
+		<version.feilong-platform>1.11.5</version.feilong-platform>
+		....
+	</properties>
+
+	....
+	<repositories>
+		<repository>
+			<id>feilong-repository</id>
+			<url>https://raw.github.com/venusdrogon/feilong-platform/repository</url>
+		</repository>
+	</repositories>
+
+	....
+	<dependencies>
+		....
+		<dependency>
+			<groupId>com.feilong.platform</groupId>
+			<artifactId>feilong-util-all</artifactId>
+			<version>${version.feilong-platform}</version>
+		</dependency>
+		....
+	</dependencies>
+	....
+</project>
+```
+
+
 # 4 关于 JsonUtil api
 
 该接口,提供以下方法

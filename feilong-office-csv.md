@@ -50,6 +50,42 @@ feilong-office-csv jar你可以直接在 [仓库](https://github.com/venusdrogon
 	</project>
 ```
 
+
+此外强烈建议你使用 feilong 工具类全家桶(含IO操作,Net操作,Json,XML,自定义标签等等工具类)
+
+
+```XML
+<project>
+
+	....
+	<properties>
+		<version.feilong-platform>1.11.5</version.feilong-platform>
+		....
+	</properties>
+
+	....
+	<repositories>
+		<repository>
+			<id>feilong-repository</id>
+			<url>https://raw.github.com/venusdrogon/feilong-platform/repository</url>
+		</repository>
+	</repositories>
+
+	....
+	<dependencies>
+		....
+		<dependency>
+			<groupId>com.feilong.platform</groupId>
+			<artifactId>feilong-util-all</artifactId>
+			<version>${version.feilong-platform}</version>
+		</dependency>
+		....
+	</dependencies>
+	....
+</project>
+```
+
+
 # 使用
 
 ## 1. 数组生成CSV
