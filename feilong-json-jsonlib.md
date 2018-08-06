@@ -37,7 +37,7 @@ json的处理,是开发中常见的功能,经常会接到需求,
 
 	....
 	<properties>
-		<version.feilong-platform>1.12.4</version.feilong-platform>
+		<version.feilong-platform>1.12.5</version.feilong-platform>
 		....
 	</properties>
 
@@ -72,7 +72,7 @@ json的处理,是开发中常见的功能,经常会接到需求,
 
 	....
 	<properties>
-		<version.feilong-platform>1.12.4</version.feilong-platform>
+		<version.feilong-platform>1.12.5</version.feilong-platform>
 		....
 	</properties>
 
