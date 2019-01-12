@@ -126,9 +126,9 @@ CloseResult closeResult = payAdvanceProvider.close(closeRequest);
 
 ```
 
-## 5.关于 com.feilong.netpay.handler.close.CloseResult
+## 5.关于 `com.feilong.netpay.handler.close.CloseResult`
 
-![advanceProvider](image/pay/cancel/CloseResult.png")
+![advanceProvider](image/pay/cancel/CloseResult.png "advanceProvider")
 
 `isCloseSuccess` 可以得到 关闭是否成功
 
