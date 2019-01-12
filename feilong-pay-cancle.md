@@ -57,10 +57,12 @@ feilong 支付取消
 
 ```
 
-PS :使用 all 包的好处
+### 1.3 使用 all 包的好处
 
 1. 只需要下载1个 jar ,节省时间
-2. 方便扩展,  假设以后需要新增1个支付方式, 只需要该 pom 里面依赖的版本即可
+2. 方便扩展, 假设以后需要新增1个支付方式, 只需要该 pom 里面依赖的版本即可
+
+怎么做到的? 参见 [【飞天奔月出品】使用Maven打all-in-one的包(带tests 和 sources)(多方案实现对比)](https://my.oschina.net/venusdrogon/blog/809186  "[【飞天奔月出品】使用Maven打all-in-one的包(带tests 和 sources)(多方案实现对比)]")
 
 
 ## 2. 新增 spring-pay-advanceProvider .xml
