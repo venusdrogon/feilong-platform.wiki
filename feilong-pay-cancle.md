@@ -5,6 +5,8 @@ feilong 支付取消
 
 # 1. maven 依赖:
 
+## 1.1 wormhole 定时任务取消
+
 如果是后台 wormhole 系统定时任务取消 , 直接依赖 `netpay` 即可
 
 比如
@@ -29,6 +31,7 @@ feilong 支付取消
 
 ```
 
+### 1.2 frontend 个人取消
 
 如果是前台  frontend  个人取消 , 可以依赖  `psi` (`Payment Standard Interface` 支付标准接口,提供标准的 controller 功能)
 
