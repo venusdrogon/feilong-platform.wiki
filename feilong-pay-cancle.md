@@ -13,16 +13,16 @@ feilong 支付取消
 
 <properties>
 	...
-			<version.feilong-netpay>1.21.0-SNAPSHOT</version.feilong-netpay>
+		<version.feilong-netpay>1.21.0-SNAPSHOT</version.feilong-netpay>
 	...
 <properties>
 
 <dependencies>
 	...
 	<dependency>
-			<groupId>com.feilong.netpay</groupId>
-			<artifactId>feilong-netpay-all-adidas-reebok-HK</artifactId>
-			<version>${version.feilong-netpay}</version>
+		<groupId>com.feilong.netpay</groupId>
+		<artifactId>feilong-netpay-all-adidas-reebok-HK</artifactId>
+		<version>${version.feilong-netpay}</version>
 	</dependency>
 	...
 </dependencies>
@@ -38,7 +38,7 @@ feilong 支付取消
 
 <properties>
 	...
-			<version.feilong-netpay>1.21.0-SNAPSHOT</version.feilong-netpay>
+		<version.feilong-netpay>1.21.0-SNAPSHOT</version.feilong-netpay>
 	...
 <properties>
 
@@ -47,7 +47,7 @@ feilong 支付取消
 	<dependency>
 		<groupId>com.feilong.netpay</groupId>
  		<artifactId>feilong-psi-all-adidas-reebok-HK</artifactId>
-			<version>${version.feilong-netpay}</version>
+		<version>${version.feilong-netpay}</version>
 	</dependency>
 	...
 </dependencies>
