@@ -69,7 +69,29 @@ unex.orderDesc=feilong香港官方網上商店商品
 unex.orderDesc=feilong Hong Kong Official Online Store Product
 ```
 
-原先 provider-unex.properties 暂时不要删除, 冗余 保底
+原先 `provider-unex.properties` 暂时不要删除, 冗余 保底
+
+## 4.原理
+
+```JAVA
+
+public class DefaultUnexOrderOrderDescBuilder implements UnexOrderOrderDescBuilder{
+
+    public static final UnexOrderOrderDescBuilder INSTANCE = new DefaultUnexOrderOrderDescBuilder();
+
+    @Override
+    public String build(GotopayRequest gotopayRequest,UnexGotopayBeanProperty unexGotopayBeanProperty){
+        String tradeDescription = gotopayRequest.getTradeDescription();
+        if (isNotNullOrEmpty(tradeDescription)){
+            return tradeDescription;
+        }
+        return unexGotopayBeanProperty.getOrderDesc();
+    }
+}
+
+```
+
+`gotopayRequest.getTradeDescription()` 优先于  `unexGotopayBeanProperty.getOrderDesc()`
 
 # :cyclone: feilong 即时交流
 
