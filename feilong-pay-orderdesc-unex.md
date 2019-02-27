@@ -1,6 +1,12 @@
 feilong unex orderdesc
 ======
 
+## 0. 背景 
+
+worldpay 显示订单描述 
+
+![0](image/pay/orderdesc/0.png "0")
+
 ## 1. 普通做法,properties 全局配置
 
 在 provider-unex.properties 中 
