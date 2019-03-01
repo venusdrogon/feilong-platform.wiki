@@ -14,28 +14,31 @@ loxia 避免了几乎所有的 JDBC 代码和手动设置参数以及获取结�
 前些天, 雷哥找我咨询 like 避免 sql 注入的问题, 我提供了简单的思路
 
 
-# 2.使用方式 -xml
+# 2.使用方式,第1步 xml
 
 ```XML
 <bean id="HypeRiskResult.findMaliciousMemberByEmail" class="loxia.dao.support.DynamicQueryHolder">
-    <constructor-arg>
-        <value>
+	<constructor-arg>
+		<value>
 			<![CDATA[  
-				SELECT id as memberId FROM t_mem_member 
-				WHERE login_email LIKE `:emailRex` 
-             ]]>
-        </value>
-    </constructor-arg>
+				select 
+					id
+				from member 
+				where 
+					email like :email
+			]]>
+		</value>
+	</constructor-arg>
 </bean>
 ```
 
-# 3 java 调用
+# 3. 使用方式,第2步java 调用
 
 ```JAVA
 List<HypeRiskResultCommand> results = riskResultDao.findMaliciousMemberByEmail("%" + email.getRestrictions() + "%");
 ```
 
-# 4 原理
+# 4. 原理
 
 `PreparedStatement` 使用like  https://blog.csdn.net/wangcunhuazi/article/details/47067389
 
