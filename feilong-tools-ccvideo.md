@@ -49,13 +49,14 @@ Welcome to feilong-tools-ccvideo
 ## 4.1 step1  加载 xml
 
 junit test 路径示例
+
 ```java
 @ContextConfiguration(locations = { "classpath*:feilong-spring-ccvideo.xml" })
 ```
 
 目前 feilong-spring-ccvideo.xml 封装在 feilong-util-all jar 内
 
-## 4.2 配置 config/ccVideoccVideo-account.properties
+## 4.2 新增以及配置 config/ccVideoccVideo-account.properties
 
 这个文件不同项目参数属性值不一样
 
