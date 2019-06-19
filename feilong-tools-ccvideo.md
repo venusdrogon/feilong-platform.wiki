@@ -1,17 +1,17 @@
 Welcome to feilong-tools-ccvideo
 ======
 
-获取 ccvideo 真实视频地址 
+获取 `ccvideo` 真实视频地址 
 
-注意该项目, since 1.13.3
+注意该项目 since `1.13.3`
 
 # 1.简介:
 
-此接⼝口⽤用于移动端获取视频播放地址，每次播放以当次获取的视频播放地址为准。
+此接⼝用于ccvideo 移动端 获取视频播放地址
 
 # 2.:dragon: Maven使用配置
 
-建议你使用 feilong 工具类全家桶(含IO操作,Net操作,Json,XML,自定义标签等等工具类)
+引用 `feilong` 工具类全家桶(含IO操作,Net操作,Json,XML,自定义标签等等工具类)
 
 ```XML
 <project>
@@ -54,7 +54,7 @@ junit test 路径示例
 @ContextConfiguration(locations = { "classpath*:feilong-spring-ccvideo.xml" })
 ```
 
-目前 feilong-spring-ccvideo.xml 封装在 feilong-util-all jar 内
+目前 `feilong-spring-ccvideo.xml` 封装在 `feilong-util-all` jar 内
 
 ## 4.2 新增以及配置 config/ccVideoccVideo-account.properties
 
@@ -87,7 +87,7 @@ ccvideo.userId=6293AC******************87D25
 
 ```
 
-目前 固定 bean 名字是 ccVideoHttpResponseStringBuilder
+目前 固定 bean 名字是 `ccVideoHttpResponseStringBuilder`
 
 # 5.日志输出
 
