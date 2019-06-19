@@ -3,7 +3,7 @@ Welcome to feilong-tools-ccvideo
 
 获取 `ccvideo` 真实视频地址 
 
-注意该项目 since `1.13.3`
+注意该项目 since `1.14.0`
 
 # 1.简介:
 
@@ -18,7 +18,7 @@ Welcome to feilong-tools-ccvideo
 
 	....
 	<properties>
-		<version.feilong-platform>1.13.2</version.feilong-platform>
+		<version.feilong-platform>1.14.0</version.feilong-platform>
 		....
 	</properties>
 
