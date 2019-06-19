@@ -55,43 +55,21 @@ junit test 路径示例
 
 目前 feilong-spring-ccvideo.xml 封装在 feilong-util-all jar 内
 
-## 4.2 配置 config/ccVideo.properties
+## 4.2 配置 config/ccVideoccVideo-account.properties
 
 这个文件不同项目参数属性值不一样
 
-示例
-
+示例:
 
 ```properties
-
 #CC视频参数，用于获取mp4格式视频
 
 #cc视频 api key
-ccvideo.apiKey=**************IVg
+ccvideo.apiKey=hXLwY************yM11lxBe8IVg
 
 #用户id 不可为空
-ccvideo.userId=62**************5
-
-################################################################################
-
-#cc视频服务器地址
-ccvideo.uri=http://p.bokecc.com/api/mobile
-ccvideo.method=get
-
-################################################################################
-
-#返回值格式
-#返回格式，xml 或 json，可选(不填返回xml) 
-ccvideo.format=json
-
-#值为1时返回https播放地址，可选(不填返回http播放地址)
-ccvideo.httpsFlag=0
-
-#url过期时间，单位 s，最小 1500 最大 2000000000(官方说法)，这里设置30天，这个参数貌似没啥软用
-#url过期时间,支持设置的有效最小值1800秒,可选(不填默认有效时间2小时)
-ccvideo.authTimeout=2592000
+ccvideo.userId=6293AC******************87D25
 ```
-
 
 ## 4.3 step 3 使用
 
@@ -167,7 +145,38 @@ ccvideo.authTimeout=2592000
 
 ```
 
-# 6. 参考
+# 6 附录
+
+## 6.1 关于 config/ccVideoccVideo-common.properties
+
+CC视频通用参数,通常不需要修改
+
+```properties
+
+#CC视频通用参数,通常不需要修改
+
+#cc视频服务器地址
+ccvideo.uri=http://p.bokecc.com/api/mobile
+ccvideo.method=get
+
+################################################################################
+
+#返回值格式
+#返回格式，xml 或 json，可选(不填返回xml) 
+ccvideo.format=json
+
+#值为1时返回https播放地址，可选(不填返回http播放地址)
+ccvideo.httpsFlag=0
+
+#url过期时间，单位 s，最小 1500 最大 2000000000(官方说法)，这里设置30天，这个参数貌似没啥软用
+#url过期时间,支持设置的有效最小值1800秒,可选(不填默认有效时间2小时)
+ccvideo.authTimeout=2592000
+
+```
+
+如果你确实有需要, 可以在 项目中重新配置, 但是不建议
+
+# 7. 参考
 
 * ccvideo MOBILE_API_v1.5.pdf
 
