@@ -1,7 +1,6 @@
 支付
 ======
 
-
 # 1.简介:
 
 # 2. 小技巧:
@@ -26,7 +25,7 @@
 
 解决方案:
 
-1. plan A(不推荐):  加载 新建 `spring-pay-advanceProvider-nebula.xml` 
+1. **plan A(不推荐):**  加载 新建 `spring-pay-advanceProvider-nebula.xml` 
 
 然后 将 import 从
 ```XML
@@ -40,7 +39,7 @@
 ```
 
 
-2. plan B(推荐):  首先 修改 `spring-pay-advanceProvider.xml`
+2. **plan B(推荐):**  首先 修改 `spring-pay-advanceProvider.xml`
 
 ```XML
 	<!-- <util:properties id="p_AlipayAdvance" local-override="true" location="classpath:config/payment/alipay/advanceProvider-alipay.properties"></util:properties> -->
@@ -55,7 +54,7 @@
 	</bean>
 ```
 
-其次 ,  项目中, 重写 p_AlipayAdvance,使用自己项目中的规则
+**其次** ,  项目中, 重写 p_AlipayAdvance,使用自己项目中的规则
 
 ```XML
     <!--********************* 有新的支付方式 ,请在下面扩展配置**************** -->
@@ -70,7 +69,6 @@
         <prop key="service.single_trade_query">single_trade_query</prop>
     </util:properties>
 ```
-
 
 注意 : spring 3 系列,  util:properties 中不支持 `ignore-resource-not-found` 参数
 
@@ -131,37 +129,37 @@ private static class PropertiesBeanDefinitionParser extends AbstractSimpleBeanDe
 
 
 ```JAVA
-	private static class PropertiesBeanDefinitionParser extends AbstractSingleBeanDefinitionParser {
+private static class PropertiesBeanDefinitionParser extends AbstractSingleBeanDefinitionParser {
 
-		@Override
-		protected Class<?> getBeanClass(Element element) {
-			return PropertiesFactoryBean.class;
-		}
+    @Override
+    protected Class<?> getBeanClass(Element element) {
+        return PropertiesFactoryBean.class;
+    }
 
-		@Override
-		protected void doParse(Element element, ParserContext parserContext, BeanDefinitionBuilder builder) {
-			Properties parsedProps = parserContext.getDelegate().parsePropsElement(element);
-			builder.addPropertyValue("properties", parsedProps);
+    @Override
+    protected void doParse(Element element, ParserContext parserContext, BeanDefinitionBuilder builder) {
+        Properties parsedProps = parserContext.getDelegate().parsePropsElement(element);
+        builder.addPropertyValue("properties", parsedProps);
 
-			String location = element.getAttribute("location");
-			if (StringUtils.hasLength(location)) {
-				location = parserContext.getReaderContext().getEnvironment().resolvePlaceholders(location);
-				String[] locations = StringUtils.commaDelimitedListToStringArray(location);
-				builder.addPropertyValue("locations", locations);
-			}
+        String location = element.getAttribute("location");
+        if (StringUtils.hasLength(location)) {
+            location = parserContext.getReaderContext().getEnvironment().resolvePlaceholders(location);
+            String[] locations = StringUtils.commaDelimitedListToStringArray(location);
+            builder.addPropertyValue("locations", locations);
+        }
 
-			builder.addPropertyValue("ignoreResourceNotFound",
-					Boolean.valueOf(element.getAttribute("ignore-resource-not-found")));
+        builder.addPropertyValue("ignoreResourceNotFound",
+                Boolean.valueOf(element.getAttribute("ignore-resource-not-found")));
 
-			builder.addPropertyValue("localOverride",
-					Boolean.valueOf(element.getAttribute("local-override")));
+        builder.addPropertyValue("localOverride",
+                Boolean.valueOf(element.getAttribute("local-override")));
 
-			String scope = element.getAttribute(SCOPE_ATTRIBUTE);
-			if (StringUtils.hasLength(scope)) {
-				builder.setScope(scope);
-			}
-		}
-	}
+        String scope = element.getAttribute(SCOPE_ATTRIBUTE);
+        if (StringUtils.hasLength(scope)) {
+            builder.setScope(scope);
+        }
+    }
+}
 
 ```
 
