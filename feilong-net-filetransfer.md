@@ -63,7 +63,7 @@ Welcome to feilong-net-filetransfer
 
 	....
 	<properties>
-		<version.feilong-platform>1.14.3</version.feilong-platform>
+		<version.feilong-platform>2.0.0</version.feilong-platform>
 		....
 	</properties>
 
@@ -98,7 +98,7 @@ Welcome to feilong-net-filetransfer
 
 	....
 	<properties>
-		<version.feilong-platform>1.14.3</version.feilong-platform>
+		<version.feilong-platform>2.0.0</version.feilong-platform>
 		....
 	</properties>
 

@@ -5,7 +5,12 @@
 
 # 2. 小技巧:
 
-## 2.1  spring-pay-advanceProvider.xml 配置文件
+参数可配置
+
+多线程
+
+
+## 2.1 关于配置文件 spring-pay-advanceProvider.xml 配置文件
 
 默认 读取的是 `config/payment/alipay/advanceProvider-alipay.properties`
 
