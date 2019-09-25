@@ -18,7 +18,7 @@ Welcome to feilong-tools-ccvideo
 
 	....
 	<properties>
-		<version.feilong-platform>2.0.0</version.feilong-platform>
+		<version.feilong-platform>2.0.1</version.feilong-platform>
 		....
 	</properties>
 
