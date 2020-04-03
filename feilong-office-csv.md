@@ -24,7 +24,7 @@ feilong-office-csv jar你可以直接在 [仓库](https://github.com/venusdrogon
 	
 		....
 		<properties>
-			<version.feilong-platform>2.0.3</version.feilong-platform>
+			<version.feilong-platform>2.1.0</version.feilong-platform>
 			....
 		</properties>
 		
@@ -59,7 +59,7 @@ feilong-office-csv jar你可以直接在 [仓库](https://github.com/venusdrogon
 
 	....
 	<properties>
-		<version.feilong-platform>2.0.3</version.feilong-platform>
+		<version.feilong-platform>2.1.0</version.feilong-platform>
 		....
 	</properties>
 
