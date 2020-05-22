@@ -1,5 +1,4 @@
 [![License](http://img.shields.io/:license-apache-blue.svg)](http://www.apache.org/licenses/LICENSE-2.0.html)
-![JDK 1.7](https://img.shields.io/badge/JDK-1.7-green.svg "JDK 1.7")
 [![jar size 12K](https://img.shields.io/badge/size-12K-green.svg "size 12K")](https://github.com/venusdrogon/feilong-platform/tree/repository/com/feilong/platform/office/feilong-office-csv/1.10.1)
 
 > Reduce development, Release ideas (减少开发,释放思想)
